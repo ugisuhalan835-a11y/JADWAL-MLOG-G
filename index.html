@@ -1,1867 +1,904 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jadwal Kuliah & Study Planner 2026 Ganjil - S1 Manajemen Logistik 26G</title>
-    <!-- Font & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        /* ==========================================
-           1. CSS VARIABLES & THEME SETUP
-           ========================================== */
-        :root {
-            --primary: #4F46E5;
-            --primary-hover: #4338CA;
-            --primary-light: #EEF2FF;
-            --primary-border: #C7D2FE;
-            --bg-body: #F8FAFC;
-            --bg-card: #FFFFFF;
-            --bg-sidebar: #FFFFFF;
-            --text-main: #0F172A;
-            --text-muted: #64748B;
-            --border-color: #E2E8F0;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-            --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
-            --radius-sm: 10px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            --danger: #EF4444;
-            --success: #10B981;
-            --warning: #F59E0B;
-            --info: #3B82F6;
-            --wa-green: #25D366;
-            --wa-hover: #1EBE5D;
-        }
-
-        body.dark-mode {
-            --primary: #6366F1;
-            --primary-hover: #818CF8;
-            --primary-light: rgba(99, 102, 241, 0.15);
-            --primary-border: rgba(99, 102, 241, 0.3);
-            --bg-body: #0F172A;
-            --bg-card: #1E293B;
-            --bg-sidebar: #1E293B;
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --border-color: #334155;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            display: flex;
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* ==========================================
-           2. LAYOUT & NAVIGATION
-           ========================================== */
-        .sidebar {
-            width: 260px;
-            background-color: var(--bg-sidebar);
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            padding: 24px 16px;
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            z-index: 100;
-            transition: var(--transition);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0 12px 24px 12px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
-
-        .brand-icon {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, var(--primary), #818CF8);
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 20px;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
-        }
-
-        .brand-text h1 {
-            font-size: 16px;
-            font-weight: 800;
-            line-height: 1.2;
-            background: linear-gradient(135deg, var(--primary), #818CF8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .brand-text p {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .nav-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex: 1;
-        }
-
-        .nav-item button {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: var(--transition);
-            text-align: left;
-        }
-
-        .nav-item button:hover {
-            background-color: var(--primary-light);
-            color: var(--primary);
-        }
-
-        .nav-item.active button {
-            background-color: var(--primary);
-            color: white;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-        }
-
-        .nav-item button i {
-            font-size: 18px;
-            width: 22px;
-            text-align: center;
-        }
-
-        .theme-toggle-container {
-            padding-top: 16px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .theme-btn {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 16px;
-            background-color: var(--primary-light);
-            border: 1px solid var(--primary-border);
-            border-radius: var(--radius-sm);
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .mobile-bottom-nav {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 65px;
-            background-color: var(--bg-card);
-            border-top: 1px solid var(--border-color);
-            z-index: 1000;
-            justify-content: space-around;
-            align-items: center;
-            padding: 0 8px;
-            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .mobile-nav-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 20%;
-            padding: 6px 0;
-            transition: var(--transition);
-        }
-
-        .mobile-nav-btn i {
-            font-size: 18px;
-        }
-
-        .mobile-nav-btn.active {
-            color: var(--primary);
-        }
-
-        .main-wrapper {
-            margin-left: 260px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            width: calc(100% - 260px);
-            padding-bottom: 40px;
-        }
-
-        .top-header {
-            position: sticky;
-            top: 0;
-            z-index: 90;
-            background-color: rgba(248, 250, 252, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 16px 32px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        body.dark-mode .top-header {
-            background-color: rgba(15, 23, 42, 0.85);
-        }
-
-        .header-title h2 {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: -0.5px;
-        }
-
-        .header-title p {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .search-bar-container {
-            position: relative;
-            width: 320px;
-        }
-
-        .search-bar-container i {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 10px 14px 10px 38px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-card);
-            color: var(--text-main);
-            font-size: 13px;
-            outline: none;
-            transition: var(--transition);
-        }
-
-        .search-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-light);
-        }
-
-        .clock-badge {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--primary-light);
-            color: var(--primary);
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 700;
-            border: 1px solid var(--primary-border);
-        }
-
-        .content-area {
-            padding: 28px 32px;
-            max-width: 1300px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .tab-page {
-            display: none;
-            animation: fadeIn 0.3s ease-in-out forwards;
-        }
-
-        .tab-page.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ==========================================
-           3. DASHBOARD PAGE
-           ========================================== */
-        .welcome-hero {
-            background: linear-gradient(135deg, var(--primary), #6366F1, #818CF8);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            color: white;
-            margin-bottom: 28px;
-            box-shadow: 0 12px 28px -6px rgba(79, 70, 229, 0.35);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .welcome-hero::after {
-            content: '';
-            position: absolute;
-            right: -20px;
-            bottom: -30px;
-            width: 180px;
-            height: 180px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .welcome-hero h3 {
-            font-size: 26px;
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .welcome-hero p {
-            font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 20px;
-            max-width: 500px;
-        }
-
-        .quick-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 16px;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 30px;
-            color: white;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-action:hover {
-            background: white;
-            color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            margin-bottom: 28px;
-        }
-
-        .stat-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .stat-info h4 {
-            font-size: 22px;
-            font-weight: 800;
-            line-height: 1.1;
-        }
-
-        .stat-info p {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-top: 2px;
-        }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1.6fr 1fr;
-            gap: 24px;
-        }
-
-        .dash-section {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 22px;
-            margin-bottom: 24px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .dash-section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .dash-section-header h4 {
-            font-size: 16px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .dash-section-header a {
-            font-size: 12px;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .live-status-banner {
-            padding: 16px;
-            border-radius: var(--radius-sm);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .live-status-banner.ongoing {
-            background-color: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            color: #065F46;
-        }
-
-        body.dark-mode .live-status-banner.ongoing {
-            color: #34D399;
-        }
-
-        .live-status-banner.upcoming {
-            background-color: var(--primary-light);
-            border: 1px solid var(--primary-border);
-            color: var(--primary);
-        }
-
-        .live-status-banner.none {
-            background-color: var(--bg-body);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-        }
-
-        .badge-live {
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .badge-live.pulse {
-            animation: pulse-ring 1.8s infinite;
-        }
-
-        @keyframes pulse-ring {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
-        /* ==========================================
-           4. SCHEDULE PAGE & CARDS
-           ========================================== */
-        .day-tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 20px;
-            scrollbar-width: none;
-        }
-
-        .day-tabs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .day-btn {
-            padding: 10px 20px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-card);
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: var(--transition);
-        }
-
-        .day-btn.active {
-            background-color: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-        }
-
-        .schedule-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .course-card {
-            background-color: var(--bg-card);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            position: relative;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-            border-left: 6px solid var(--primary);
-        }
-
-        .course-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .course-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .course-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .tag {
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-weight: 600;
-            background-color: var(--bg-body);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-        }
-
-        .course-details-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 10px;
-            padding: 10px 0;
-            border-top: 1px dashed var(--border-color);
-            border-bottom: 1px dashed var(--border-color);
-        }
-
-        .detail-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .detail-item i {
-            color: var(--primary);
-            width: 14px;
-        }
-
-        .detail-item span {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .course-card-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 4px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-        }
-
-        .btn-wa {
-            background-color: var(--wa-green);
-            color: white !important;
-            font-weight: 700;
-        }
-
-        .btn-wa:hover {
-            background-color: var(--wa-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-danger {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: var(--danger);
-        }
-
-        .btn-danger:hover {
-            background-color: var(--danger);
- ansform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ==========================================
-           3. DASHBOARD PAGE
-           ========================================== */
-        .welcome-hero {
-            background: linear-gradient(135deg, var(--primary), #6366F1, #818CF8);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            color: white;
-            margin-bottom: 28px;
-            box-shadow: 0 12px 28px -6px rgba(79, 70, 229, 0.35);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .welcome-hero::after {
-            content: '';
-            position: absolute;
-            right: -20px;
-            bottom: -30px;
-            width: 180px;
-            height: 180px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .welcome-hero h3 {
-            font-size: 26px;
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .welcome-hero p {
-            font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 20px;
-            max-width: 500px;
-        }
-
-        .quick-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 16px;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 30px;
-            color: white;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-action:hover {
-            background: white;
-            color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            margin-bottom: 28px;
-        }
-
-        .stat-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .stat-info h4 {
-            font-size: 22px;
-            font-weight: 800;
-            line-height: 1.1;
-        }
-
-        .stat-info p {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-top: 2px;
-        }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1.6fr 1fr;
-            gap: 24px;
-        }
-
-        .dash-section {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 22px;
-            margin-bottom: 24px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .dash-section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .dash-section-header h4 {
-            font-size: 16px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .dash-section-header a {
-            font-size: 12px;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .live-status-banner {
-            padding: 16px;
-            border-radius: var(--radius-sm);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .live-status-banner.ongoing {
-            background-color: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            color: #065F46;
-        }
-
-        body.dark-mode .live-status-banner.ongoing {
-            color: #34D399;
-        }
-
-        .live-status-banner.upcoming {
-            background-color: var(--primary-light);
-            border: 1px solid var(--primary-border);
-            color: var(--primary);
-        }
-
-        .live-status-banner.none {
-            background-color: var(--bg-body);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-        }
-
-        .badge-live {
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .badge-live.pulse {
-            animation: pulse-ring 1.8s infinite;
-        }
-
-        @keyframes pulse-ring {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
-        /* ==========================================
-           4. SCHEDULE PAGE & CARDS
-           ========================================== */
-        .day-tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 20px;
-            scrollbar-width: none;
-        }
-
-        .day-tabs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .day-btn {
-            padding: 10px 20px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-card);
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: var(--transition);
-        }
-
-        .day-btn.active {
-            background-color: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-        }
-
-        .schedule-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .course-card {
-            background-color: var(--bg-card);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            position: relative;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-            border-left: 6px solid var(--primary);
-        }
-
-        .course-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .course-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .course-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .tag {
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-weight: 600;
-            background-color: var(--bg-body);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-        }
-
-        .course-details-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 10px;
-            padding: 10px 0;
-            border-top: 1px dashed var(--border-color);
-            border-bottom: 1px dashed var(--border-color);
-        }
-
-        .detail-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .detail-item i {
-            color: var(--primary);
-            width: 14px;
-        }
-
-        .detail-item span {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .course-card-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 4px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-        }
-
-        .btn-wa {
-            background-color: var(--wa-green);
-            color: white !important;
-            font-weight: 700;
-        }
-
-        .btn-wa:hover {
-            background-color: var(--wa-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-danger {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: var(--danger);
-        }
-
-        .btn-danger:hover {
-            background-color: var(--danger);
- CFullYear(),d.getUTCMonth(),d.getUTCDate()+k,h,m);if(new Date(t).getUTCDay()==s.day&&t>n)return t}
-  return null;
-}
-const dur=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return (d?d+' hari ':'')+(h?h+' jam ':'')+(m%60)+' menit'};
-const dayDiff=t=>Math.floor(t/864e5)-Math.floor(nowJ()/864e5);
-const lecOf=id=>S.lec.find(l=>l.id===id)||{name:'(belum diisi)',phone:''};
-
-/* ---------- Form generik ---------- */
-const SP={
- sch:{t:'Jadwal',f:()=>[['course','Mata kuliah'],['code','Kode MK'],['sks','SKS','number'],['lec','Dosen','select',S.lec.map(l=>[l.id,l.name])],['day','Hari','select',DAYS.map((d,i)=>[i,d])],['start','Jam mulai','time'],['end','Jam selesai','time'],['room','Ruang'],['zoom','Link Zoom','url'],['note','Jadwal pengganti / perubahan','textarea']]},
- lec:{t:'Dosen',f:()=>[['name','Nama dosen'],['course','Mata kuliah'],['phone','Nomor WhatsApp (contoh 0812xxxx atau 62812xxxx)','tel']]},
- tasks:{t:'Tugas',f:()=>[['title','Judul tugas'],['course','Mata kuliah'],['due','Deadline','datetime-local'],['desc','Deskripsi','textarea'],['link','Link pengumpulan / lampiran (Drive)','url'],['pri','Prioritas','select',[['tinggi','Tinggi'],['sedang','Sedang'],['rendah','Rendah']]],['st','Status','select',[['belum','Belum dikerjakan'],['proses','Dikerjakan'],['selesai','Selesai']]]]},
- ann:{t:'Pengumuman',f:()=>[['title','Judul'],['cat','Kategori','select',['Pengumuman','Perubahan jadwal','Tugas','Kegiatan','Dosen','Penting'].map(x=>[x,x])],['body','Isi','textarea'],['imp','Tandai penting','checkbox']]},
- links:{t:'Link',f:()=>[['label','Nama link (LMS, SIAKAD, Drive, Classroom, Zoom...)'],['url','URL','url']]}
-};
-function edit(kind,id){
-  const sp=SP[kind],v=id?S[kind].find(x=>x.id===id):(kind==='tasks'?{pri:'sedang',st:'belum'}:{});
-  const fs=sp.f();
-  $('frm').innerHTML='<h3>'+(id?'Ubah ':'Tambah ')+sp.t+'</h3>'+fs.map(([k,l,ty='text',o])=>{
-    const val=v[k]??'';
-    if(ty==='select')return `<label>${l}</label><select name="${k}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(val)?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
-    if(ty==='textarea')return `<label>${l}</label><textarea name="${k}">${esc(val)}</textarea>`;
-    if(ty==='checkbox')return `<label><input type="checkbox" name="${k}" style="width:auto" ${val?'checked':''}> ${l}</label>`;
-    return `<label>${l}</label><input name="${k}" type="${ty}" value="${esc(val)}">`;
-  }).join('')+'<div class="row" style="margin-top:14px"><button class="b" type="submit">Simpan</button><button class="b o" type="button" onclick="$(\'dlg\').close()">Batal</button></div>';
-  $('frm').onsubmit=e=>{
-    e.preventDefault();const fd=new FormData($('frm')),o={};
-    fs.forEach(([k,,ty])=>{o[k]=ty==='checkbox'?fd.has(k):(fd.get(k)||'').trim();if(ty==='number'||k==='day')o[k]=Number(o[k])||0});
-    if(!o[fs[0][0]]&&fs[0][0]!=='lec'){toast('Kolom pertama wajib diisi');return}
-    if(kind==='links'&&o.url&&!/^https?:\/\//i.test(o.url)){toast('URL harus diawali http:// atau https://');return}
-    if(id)Object.assign(v,o);else{o.id=uid();if(kind==='ann')o.date=nowJ();S[kind].push(o)}
-    save();$('dlg').close();render();
-  };
-  $('dlg').showModal();
-}
-function del(kind,id){if(!A())return;if(confirm('Hapus data ini?')){S[kind]=S[kind].filter(x=>x.id!==id);save();render()}}
-const adm=(html)=>A()?html:'';
-const addBtn=(k,l)=>adm(`<button class="b c no" onclick="edit('${k}')">+ ${l}</button>`);
-const ctl=(k,id)=>adm(`<span class="no"><button class="b o sm" onclick="edit('${k}','${id}')">Ubah</button> <button class="b x sm" onclick="del('${k}','${id}')">Hapus</button></span>`);
-
-/* ---------- Tampilan ---------- */
-let tab='home';
-const TABS=[['home','Beranda'],['sched','Jadwal'],['lec','Dosen'],['rem','Pengingat'],['tasks','Tugas'],['ann','Info'],['links','Link']];
-function go(t){tab=t;render();scrollTo(0,0)}
-function render(){
-  $('nav').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
-  $('role').textContent=!ONLINE?'Mode lokal':ROLE==='super_admin'?'Super Admin':ROLE?'Komti':'Mahasiswa';
-  $('modeBtn').style.display=ONLINE?'':'none';
-  $('modeBtn').textContent=ROLE?'Keluar':'Login Komti';
-  $('v').innerHTML=(ONLINE?'':`<div class="warn" style="margin-bottom:12px">${CFG?'Library Supabase gagal dimuat (cek koneksi). Data tampil dalam mode lokal.':'Belum terhubung ke Supabase: data hanya tersimpan di perangkat ini dan tidak terlihat mahasiswa lain. Ikuti README.md untuk menghubungkan.'}</div>`)+V[tab]();
-  if(tab==='lec')fillMsg();
-}
-const schItem=(s,full)=>{const l=lecOf(s.lec);return `<div class="item"><div class="row"><b>${esc(s.course)}</b><span class="pill">${s.sks} SKS</span><span class="sp"></span>${full?ctl('sch',s.id):''}</div>
-<div class="mut">${s.start}–${s.end} WIB · Ruang ${esc(s.room)} · ${esc(l.name)}</div>
-${s.zoom?`<a href="${url(s.zoom)}" target="_blank" rel="noopener">Buka Zoom</a>`:''}
-${s.note?`<div class="warn" style="margin-top:6px"><b>Perubahan:</b> ${esc(s.note)}</div>`:''}</div>`};
-
-const V={
-home(){
-  const n=nowJ(),d=new Date(n),today=d.getUTCDay();
-  const nx=S.sch.map(s=>({s,t:nextOcc(s)})).filter(x=>x.t).sort((a,b)=>a.t-b.t)[0];
-  const td=S.sch.filter(s=>s.day===today).sort((a,b)=>a.start.localeCompare(b.start));
-  const hm=d.toISOString().slice(11,16);
-  const tk=S.tasks.filter(t=>t.st!=='selesai'&&t.due).sort((a,b)=>Date.parse(a.due+':00Z')-Date.parse(b.due+':00Z')).slice(0,3);
-  const an=S.ann.filter(a=>!a.arch).sort((a,b)=>b.date-a.date)[0];
-  return `<div class="card hero"><h2>Kelas berikutnya</h2>${nx?`<div class="big">${esc(nx.s.course)}</div><div>${fmtDay(nx.t)}, ${nx.s.start} WIB · Ruang ${esc(nx.s.room)}</div><div class="mut" style="color:#a5d8e6">Mulai dalam ${dur(nx.t-n)}</div>`:'<div>Belum ada jadwal.</div>'}</div>
-<div class="stats"><div><b>${S.sch.length}</b>Mata kuliah</div><div><b>${S.sch.reduce((a,s)=>a+s.sks,0)}</b>Total SKS</div><div><b>${S.tasks.filter(t=>t.st!=='selesai').length}</b>Tugas aktif</div><div><b>${S.ann.filter(a=>!a.arch).length}</b>Pengumuman</div></div>
-<div class="card"><h3>Jadwal hari ini (${DAYS[today]})</h3>${td.length?td.map(s=>schItem(s)+(s.end<hm?'<span class="pill g">Selesai</span>':'')).join(''):'<div class="empty">Tidak ada kuliah hari ini.</div>'}</div>
-<div class="card"><h3>Tugas mendekati deadline</h3>${tk.length?tk.map(t=>`<div class="item"><b>${esc(t.title)}</b> <span class="mut">${esc(t.course)}</span><div class="mut">Deadline ${fmtDT(Date.parse(t.due+':00Z'))} WIB</div></div>`).join(''):'<div class="empty">Tidak ada tugas aktif.</div>'}</div>
-<div class="card"><h3>Pengumuman terbaru</h3>${an?`<b>${esc(an.title)}</b> <span class="pill ${an.imp?'r':''}">${esc(an.cat)}</span><div>${esc(an.body)}</div>`:'<div class="empty">Belum ada pengumuman.</div>'}</div>
-<div class="mut">Institut Transportasi dan Logistik Trisakti · S1 Manajemen Logistik · Kelas 26 G · Semester 1 · TA 2026/2027.<br>Platform ini bukan sistem informasi akademik resmi kampus.</div>`;
-},
-sched(){
-  const order=[1,2,3,4,5,6,0];
-  return `<div class="row no" style="margin-bottom:10px"><h2 style="margin:0;color:var(--navy)">Jadwal mingguan</h2><span class="sp"></span>${addBtn('sch','Jadwal')}<button class="b o" onclick="print()">Export PDF</button></div>`+
-  order.map(d=>{const l=S.sch.filter(s=>s.day===d).sort((a,b)=>a.start.localeCompare(b.start));return l.length?`<div class="card"><h3>${DAYS[d]}</h3>${l.map(s=>schItem(s,1)).join('')}</div>`:''}).join('')+
-  `<div class="mut no">Export PDF: pilih “Simpan sebagai PDF” pada dialog cetak.</div>`;
-},
-lec(){
-  return `<div class="card"><h3>Kirim pesan ke dosen</h3>
-<label>Dosen</label><select id="mL" onchange="fillMsg(1)">${S.lec.map(l=>`<option value="${l.id}" ${l.id===C.l?'selected':''}>${esc(l.name)} — ${esc(l.course)}</option>`).join('')}</select>
-<label>Kategori pesan</label><select id="mC" onchange="fillMsg(1)">${CATS.map((c,i)=>`<option value="${i}" ${i==C.c?'selected':''}>${i+1}. ${c[0]}</option>`).join('')}</select>
-<label>Pratinjau (bisa diedit)</label><textarea id="mT" style="min-height:230px" oninput="C.t=this.value"></textarea>
-<div class="warn" style="margin:8px 0">Lengkapi teks dalam tanda [ ] bila ada. WhatsApp hanya terbuka dengan pesan terisi; Anda sendiri yang menekan kirim.</div>
-<div class="row"><button class="b o" onclick="copyMsg()">Salin pesan</button><button class="b c" id="mW" onclick="openWA()">Buka WhatsApp</button></div></div>
-<div class="row no" style="margin:6px 0"><h3 style="margin:0;color:var(--navy)">Direktori dosen</h3><span class="sp"></span>${addBtn('lec','Dosen')}</div>`+
-  S.lec.map(l=>{const ss=S.sch.filter(s=>s.lec===l.id);return `<div class="card"><div class="row"><b>${esc(l.name)}</b><span class="sp"></span>${ctl('lec',l.id)}</div><div class="mut">${esc(l.course)}</div>
-<div class="mut">Mengajar: ${ss.map(s=>`${DAYS[s.day]} ${s.start}–${s.end}, R.${esc(s.room)}`).join('; ')||'-'}</div>
-<div class="mut">WhatsApp: ${l.phone?esc(l.phone):'<i>belum diisi (isi lewat Mode Komti)</i>'}</div>
-<button class="b o sm no" style="margin-top:6px" onclick="pick('${l.id}',0)">Buat pesan</button></div>`}).join('');
-},
-rem(){
-  const n=nowJ();
-  const L=S.sch.map(s=>({s,t:nextOcc(s)})).filter(x=>x.t&&dayDiff(x.t)<=2).sort((a,b)=>a.t-b.t);
-  return `<div class="card"><h3>Pengingat untuk Komti</h3><div class="mut">Pengingat tampil saat aplikasi dibuka. Tidak ada pesan otomatis ke dosen dan tidak ada notifikasi latar belakang. Zona waktu: Asia/Jakarta.</div></div>`+
-  (L.length?L.map(({s,t})=>{const dd=dayDiff(t),h=(t-n)/36e5,l=lecOf(s.lec);
-   const lb=h<=3?'Beberapa jam lagi':dd===0?'Hari ini':dd===1?'H-1':'H-2';
-   return `<div class="card"><div class="row"><b>${esc(s.course)}</b><span class="pill ${dd<=1?'r':'a'}">${lb}</span></div>
-<div>${fmtDay(t)}, ${s.start}–${s.end} WIB</div><div class="mut">${esc(l.name)} · Ruang ${esc(s.room)} · mulai dalam ${dur(t-n)}</div>
-<button class="b c sm" style="margin-top:8px" onclick="pick('${l.id}'-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; }
-        .stat-info h4 { font-size: 22px; font-weight: 800; line-height: 1.1; }
-        .stat-info p { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
-
-        .dashboard-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
-        .dash-section { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
-        .dash-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .dash-section-header h4 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-
-        .day-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; }
-        .day-btn {
-            padding: 10px 20px; border-radius: 20px; border: 1px solid var(--border-color);
-            background-color: var(--bg-card); color: var(--text-muted); font-size: 13px;
-            font-weight: 700; cursor: pointer; white-space: nowrap; transition: var(--transition);
-        }
-        .day-btn.active { background-color: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
-
-        .schedule-list { display: flex; flex-direction: column; gap: 16px; }
-        .course-card {
-            background-color: var(--bg-card); border-radius: var(--radius-md);
-            border: 1px solid var(--border-color); padding: 20px; display: flex; flex-direction: column;
-            gap: 12px; position: relative; box-shadow: var(--shadow-sm); transition: var(--transition);
-            border-left: 6px solid var(--primary);
-        }
-
-        .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 600; background-color: var(--bg-body); color: var(--text-muted); border: 1px solid var(--border-color); }
-        .course-details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; padding: 10px 0; border-top: 1px dashed var(--border-color); border-bottom: 1px dashed var(--border-color); }
-        .detail-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); font-weight: 500; }
-        .detail-item i { color: var(--primary); width: 14px; }
-        .detail-item span { color: var(--text-main); font-weight: 600; }
-
-        .btn-sm { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-        .btn-wa { background-color: var(--wa-green); color: white !important; font-weight: 700; }
-        .btn-wa:hover { background-color: var(--wa-hover); transform: translateY(-1px); }
-        .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
-        .btn-danger { background-color: rgba(239, 68, 68, 0.1); color: var(--danger); }
-        .btn-primary { background-color: var(--primary); color: white; }
-
-        .study-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .pomodoro-card { background: linear-gradient(145deg, var(--bg-card), var(--bg-body)); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; text-align: center; box-shadow: var(--shadow-sm); }
-        .pomo-mode-selector { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
-        .pomo-mode-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border-color); background-color: var(--bg-card); color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; }
-        .pomo-mode-btn.active { background-color: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
-        .pomo-timer-display { font-size: 54px; font-weight: 800; letter-spacing: -1px; margin: 16px 0; color: var(--text-main); }
-
-        .todo-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; background-color: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-sm); margin-bottom: 8px; }
-        .todo-item.completed span.title { text-decoration: line-through; color: var(--text-muted); }
-
-        .priority-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
-        .priority-Tinggi { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
-        .priority-Sedang { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
-        .priority-Rendah { background: rgba(16, 185, 129, 0.15); color: var(--success); }
-
-        .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
-        .note-card { background-color: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 140px; }
-
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; transition: var(--transition); }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-card { background-color: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color); width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-lg); transform: scale(0.95); transition: var(--transition); }
-        .modal-overlay.active .modal-card { transform: scale(1); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .close-btn { background: transparent; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; }
-
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; }
-        .form-control { width: 100%; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background-color: var(--bg-body); color: var(--text-main); font-size: 14px; outline: none; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-        .sync-badge {
-            display: inline-flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 10px;
-            border-radius: 12px; font-weight: 700; background: rgba(16,185,129,0.15); color: var(--success);
-        }
-
-        @media (max-width: 1024px) {
-            .sidebar { width: 220px; }
-            .main-wrapper { margin-left: 220px; width: calc(100% - 220px); }
-            .dashboard-grid, .study-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 768px) {
-            .sidebar { display: none; }
-            .mobile-bottom-nav { display: flex; }
-            .main-wrapper { margin-left: 0; width: 100%; padding-bottom: 80px; }
-            .top-header { padding: 14px 16px; }
-            .content-area { padding: 16px; }
-            .search-bar-container { display: none; }
-            .welcome-hero { padding: 20px; }
-            .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Kuliah 26G — S1 Manajemen Logistik ITL Trisakti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3fa;
+      --primary: #0f3d7a;
+      --primary-light: #1d5bbf;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --success: #10b981;
+      --success-soft: #d1fae5;
+      --danger: #ef4444;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 61, 122, 0.08), 0 4px 10px -6px rgba(15, 61, 122, 0.05);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0b2c59 0%, #164ea6 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 70%);
+      top: -60px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .live-banner {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .live-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-light);
+    }
+
+    .btn {
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #1e293b;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .day-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab.today-mark::after {
+      content: " • Hari Ini";
+      font-size: 11px;
+      color: #fbbf24;
+    }
+
+    .tab.active.today-mark::after {
+      color: #fde68a;
+    }
+
+    /* Schedule Grid */
+    .day-group {
+      margin-bottom: 22px;
+    }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .day-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .today-pill {
+      background: var(--accent-soft);
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      transition: transform 0.15s;
+    }
+
+    .card.ongoing {
+      border: 2px solid var(--success);
+      background: linear-gradient(to bottom right, #ffffff, #f0fdf4);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .time-badge {
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .room-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .course-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .lecturer {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .note-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .note-btn {
+      background: none;
+      border: none;
+      color: var(--primary-light);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Footer tools */
+    .footer-panel {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-info {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .modal p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .modal textarea {
+      width: 100%;
+      min-height: 96px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      resize: vertical;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-top">ITL TRISAKTI • S1 MANAJEMEN LOGISTIK</div>
+      <h1>Jadwal Mata Kuliah Kelas 26G</h1>
+      <p>Koordinator Kelas: Ugi Suhalan • Semester Ganjil 2026/2027</p>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="brand">
-            <div class="brand-icon"><i class="fa-solid fa-boxes-packing"></i></div>
-            <div class="brand-text">
-                <h1>LOGISTICS PLANNER</h1>
-                <p>ITL Trisakti • 26G</p>
-            </div>
+      <div class="live-banner">
+        <div class="live-status">
+          <span class="pulse-dot"></span>
+          <span id="liveText">Memuat status jadwal hari ini...</span>
         </div>
+        <div id="clockText" style="font-weight: 700; font-size: 12px; opacity: 0.9;"></div>
+      </div>
+    </header>
 
-        <ul class="nav-list">
-            <li class="nav-item active" data-tab="tab-dashboard">
-                <button><i class="fa-solid fa-house"></i> Dashboard</button>
-            </li>
-            <li class="nav-item" data-tab="tab-jadwal">
-                <button><i class="fa-solid fa-calendar-days"></i> Jadwal Kuliah</button>
-            </li>
-            <li class="nav-item" data-tab="tab-study">
-                <button><i class="fa-solid fa-graduation-cap"></i> Study Planner</button>
-            </li>
-            <li class="nav-item" data-tab="tab-matkul">
-                <button><i class="fa-solid fa-book-open"></i> Mata Kuliah</button>
-            </li>
-        </ul>
+    <section class="controls">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Cari mata kuliah, dosen, atau ruangan (mis. R407)..."
+        />
+        <button class="btn btn-accent" id="copyWaBtn" title="Salin jadwal hari ini untuk grup WhatsApp">
+          Salin WA
+        </button>
+      </div>
 
-        <div class="theme-toggle-container">
-            <button class="theme-btn" id="themeToggleBtn">
-                <span><i class="fa-solid fa-moon"></i> Dark Mode</span>
-                <i class="fa-solid fa-toggle-off" id="themeToggleIcon" style="font-size:20px;"></i>
-            </button>
-        </div>
-    </aside>
+      <div class="day-tabs" id="dayTabs"></div>
+    </section>
 
-    <!-- MOBILE NAV -->
-    <nav class="mobile-bottom-nav">
-        <button class="mobile-nav-btn active" data-tab="tab-dashboard"><i class="fa-solid fa-house"></i><span>Home</span></button>
-        <button class="mobile-nav-btn" data-tab="tab-jadwal"><i class="fa-solid fa-calendar-days"></i><span>Jadwal</span></button>
-        <button class="mobile-nav-btn" data-tab="tab-study"><i class="fa-solid fa-graduation-cap"></i><span>Study</span></button>
-        <button class="mobile-nav-btn" data-tab="tab-matkul"><i class="fa-solid fa-book-open"></i><span>Matkul</span></button>
-    </nav>
+    <main id="scheduleContainer"></main>
 
-    <!-- MAIN WRAPPER -->
-    <div class="main-wrapper">
-        <header class="top-header">
-            <div class="header-title">
-                <h2>Jadwal Kuliah 2026 Ganjil</h2>
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <p>S1 Manajemen Logistik • Kelas 26G</p>
-                    <span class="sync-badge" id="syncStatus"><i class="fa-solid fa-wifi"></i> Cloud Live Sync</span>
-                </div>
-            </div>
+    <footer class="footer-panel">
+      <div class="footer-info">
+        <strong>Mode Aman (Tanpa API Key Publik):</strong> Catatan tugas tersimpan lokal di browser perangkat Anda.
+      </div>
+      <div class="footer-actions">
+        <button class="btn btn-outline" id="exportNotesBtn">Backup Catatan</button>
+        <button class="btn btn-outline" id="importNotesBtn">Pulihkan Catatan</button>
+        <input type="file" id="importFileInput" accept=".json" style="display: none;" />
+      </div>
+    </footer>
+  </div>
 
-            <div class="search-bar-container">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" class="search-input" id="globalSearchInput" placeholder="Cari matkul, tugas, dosen...">
-            </div>
-
-            <div class="clock-badge">
-                <i class="fa-regular fa-clock"></i>
-                <span id="realtimeClock">00:00:00 WIB</span>
-            </div>
-        </header>
-
-        <main class="content-area">
-
-            <!-- DASHBOARD PAGE -->
-            <section id="tab-dashboard" class="tab-page active">
-                <div class="welcome-hero">
-                    <h3 id="greetingText">Good Morning 👋</h3>
-                    <p>Sistem tersinkronisasi otomatis secara Realtime di semua HP & Laptop teman kelas!</p>
-                    <div class="quick-actions">
-                        <button class="btn-action" onclick="openModal('modalJadwal')"><i class="fa-solid fa-plus"></i> Tambah Jadwal</button>
-                        <button class="btn-action" onclick="openModal('modalTugas')"><i class="fa-solid fa-pen-to-square"></i> Tambah Tugas</button>
-                        <button class="btn-action" onclick="openModal('modalCatatan')"><i class="fa-solid fa-note-sticky"></i> Catatan</button>
-                    </div>
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon" style="background:rgba(79,70,229,0.15); color:var(--primary);"><i class="fa-solid fa-book-bookmark"></i></div>
-                        <div class="stat-info"><h4 id="statTotalMatkul">8</h4><p>Total Mata Kuliah</p></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon" style="background:rgba(16,185,129,0.15); color:var(--success);"><i class="fa-solid fa-graduation-cap"></i></div>
-                        <div class="stat-info"><h4 id="statTotalSKS">20 SKS</h4><p>Total SKS</p></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon" style="background:rgba(245,158,11,0.15); color:var(--warning);"><i class="fa-solid fa-list-check"></i></div>
-                        <div class="stat-info"><h4 id="statPendingTasks">0</h4><p>Tugas Belum Selesai</p></div>
-                    </div>
-                </div>
-
-                <div class="dashboard-grid">
-                    <div>
-                        <div class="dash-section">
-                            <div class="dash-section-header">
-                                <h4><i class="fa-solid fa-calendar-day" style="color:var(--primary);"></i> Kelas Hari Ini</h4>
-                            </div>
-                            <div id="todayClassesContainer"></div>
-                        </div>
-
-                        <div class="dash-section">
-                            <div class="dash-section-header">
-                                <h4><i class="fa-solid fa-clock" style="color:var(--warning);"></i> Tugas Terdekat</h4>
-                            </div>
-                            <div id="dashboardTasksContainer"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="dash-section">
-                            <div class="dash-section-header">
-                                <h4><i class="fa-solid fa-bell" style="color:var(--info);"></i> Information & Sync</h4>
-                            </div>
-                            <p style="font-size:13px; color:var(--text-muted);">Setiap perubahan jadwal, tugas, atau catatan yang kamu buat akan langsung ter-update di layar perangkat lain secara realtime.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SCHEDULE PAGE -->
-            <section id="tab-jadwal" class="tab-page">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
-                    <div>
-                        <h3 style="font-size:20px; font-weight:800;">Jadwal Perkuliahan Realtime</h3>
-                        <p style="font-size:13px; color:var(--text-muted);">Pilih hari untuk menampilkan daftar matkul & kontak dosen.</p>
-                    </div>
-                    <button class="btn-sm btn-primary" onclick="openModal('modalJadwal')"><i class="fa-solid fa-plus"></i> Tambah Jadwal</button>
-                </div>
-
-                <div class="day-tabs">
-                    <button class="day-btn active" data-day="SELASA">Selasa</button>
-                    <button class="day-btn" data-day="RABU">Rabu</button>
-                    <button class="day-btn" data-day="KAMIS">Kamis</button>
-                    <button class="day-btn" data-day="JUMAT">Jumat</button>
-                    <button class="day-btn" data-day="SABTU">Sabtu</button>
-                </div>
-
-                <div class="schedule-list" id="scheduleCardsContainer"></div>
-            </section>
-
-            <!-- STUDY PLANNER PAGE -->
-            <section id="tab-study" class="tab-page">
-                <div class="study-grid">
-                    <div>
-                        <div class="pomodoro-card" style="margin-bottom:24px;">
-                            <div class="pomo-mode-selector">
-                                <button class="pomo-mode-btn active" onclick="setPomoMode(25, this)">Focus (25m)</button>
-                                <button class="pomo-mode-btn" onclick="setPomoMode(5, this)">Break (5m)</button>
-                            </div>
-                            <div class="pomo-timer-display" id="pomoTimer">25:00</div>
-                            <button class="btn-sm btn-primary" id="pomoStartBtn" onclick="togglePomodoro()"><i class="fa-solid fa-play"></i> START</button>
-                        </div>
-
-                        <div class="dash-section">
-                            <div class="dash-section-header">
-                                <h4><i class="fa-solid fa-list-check" style="color:var(--primary);"></i> To-Do List & Tugas</h4>
-                                <button class="btn-sm btn-primary" onclick="openModal('modalTugas')"><i class="fa-solid fa-plus"></i> Tambah</button>
-                            </div>
-                            <div id="todoListContainer"></div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="dash-section">
-                            <div class="dash-section-header">
-                                <h4><i class="fa-solid fa-note-sticky" style="color:var(--warning);"></i> Catatan Bersama</h4>
-                                <button class="btn-sm btn-primary" onclick="openModal('modalCatatan')"><i class="fa-solid fa-plus"></i> Tambah</button>
-                            </div>
-                            <div class="notes-grid" id="notesContainer"></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- MATA KULIAH PAGE -->
-            <section id="tab-matkul" class="tab-page">
-                <div class="stats-grid" id="coursesCardGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));"></div>
-            </section>
-
-        </main>
+  <!-- Modal Catatan / Info Kelas -->
+  <div class="modal-backdrop" id="noteModal">
+    <div class="modal">
+      <h3 id="modalTitle">Catatan Mata Kuliah</h3>
+      <p id="modalSubtitle">Tambahkan info tugas, link Zoom/GCR, atau pengumuman dosen.</p>
+      <textarea id="noteTextarea" placeholder="Contoh: Kumpul tugas kelompok di GCR sebelum jam 23.59..."></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="closeModalBtn">Batal</button>
+        <button class="btn btn-primary" id="saveNoteBtn">Simpan Catatan</button>
+      </div>
     </div>
+  </div>
 
-    <!-- MODALS -->
-    <!-- Modal Jadwal -->
-    <div class="modal-overlay" id="modalJadwal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3>Tambah Jadwal Kuliah</h3>
-                <button class="close-btn" onclick="closeModal('modalJadwal')"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form id="formJadwal" onsubmit="saveJadwal(event)">
-                <div class="form-group">
-                    <label>Hari</label>
-                    <select id="jadwalHari" class="form-control" required>
-                        <option value="SELASA">SELASA</option>
-                        <option value="RABU">RABU</option>
-                        <option value="KAMIS">KAMIS</option>
-                        <option value="JUMAT">JUMAT</option>
-                        <option value="SABTU">SABTU</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Nama Mata Kuliah</label>
-                    <input type="text" id="jadwalMatkul" class="form-control" placeholder="Pengantar Logistik" required>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label>Jam Mulai</label><input type="time" id="jadwalJamMulai" class="form-control" required></div>
-                    <div class="form-group"><label>Jam Selesai</label><input type="time" id="jadwalJamSelesai" class="form-control" required></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label>Ruang</label><input type="text" id="jadwalRuang" class="form-control" placeholder="407" required></div>
-                    <div class="form-group"><label>SKS</label><input type="number" id="jadwalSKS" class="form-control" value="3" required></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label>Dosen</label><input type="text" id="jadwalDosen" class="form-control" placeholder="Nama Dosen"></div>
-                    <div class="form-group"><label>No. HP Dosen</label><input type="text" id="jadwalNoDosen" class="form-control" placeholder="08123456789"></div>
-                </div>
-                <button type="submit" class="btn-sm btn-primary" style="width:100%; justify-content:center; padding:12px;"><i class="fa-solid fa-cloud-arrow-up"></i> Simpan ke Cloud</button>
-            </form>
-        </div>
-    </div>
+  <div class="toast" id="toast">Tersalin!</div>
 
-    <!-- Modal Tugas -->
-    <div class="modal-overlay" id="modalTugas">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3>Tambah Tugas Baru</h3>
-                <button class="close-btn" onclick="closeModal('modalTugas')"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form id="formTugas" onsubmit="saveTugas(event)">
-                <div class="form-group"><label>Nama Tugas</label><input type="text" id="tugasNama" class="form-control" required></div>
-                <div class="form-group"><label>Mata Kuliah</label><select id="tugasMatkulSelect" class="form-control" required></select></div>
-                <div class="form-row">
-                    <div class="form-group"><label>Deadline</label><input type="date" id="tugasDeadline" class="form-control" required></div>
-                    <div class="form-group">
-                        <label>Prioritas</label>
-                        <select id="tugasPrioritas" class="form-control">
-                            <option value="Rendah">Rendah</option>
-                            <option value="Sedang" selected>Sedang</option>
-                            <option value="Tinggi">Tinggi</option>
-                        </select>
-                    </div>
-                </div>
-                <button type="submit" class="btn-sm btn-primary" style="width:100%; justify-content:center; padding:12px;"><i class="fa-solid fa-cloud-arrow-up"></i> Simpan ke Cloud</button>
-            </form>
-        </div>
-    </div>
+  <script>
+    const DAYS_ORDER = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const DAY_INDEX_MAP = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
-    <!-- Modal Catatan -->
-    <div class="modal-overlay" id="modalCatatan">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3>Tambah Catatan Perkuliahan</h3>
-                <button class="close-btn" onclick="closeModal('modalCatatan')"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form id="formCatatan" onsubmit="saveCatatan(event)">
-                <div class="form-group"><label>Mata Kuliah</label><select id="catatanMatkulSelect" class="form-control" required></select></div>
-                <div class="form-group"><label>Isi Catatan</label><textarea id="catatanIsi" class="form-control" rows="4" required></textarea></div>
-                <button type="submit" class="btn-sm btn-primary" style="width:100%; justify-content:center; padding:12px;"><i class="fa-solid fa-cloud-arrow-up"></i> Simpan ke Cloud</button>
-            </form>
-        </div>
-    </div>
+    const SCHEDULE_DATA = [
+      {
+        id: "sel-1",
+        day: "Selasa",
+        start: "13:00",
+        end: "15:30",
+        course: "Pengantar Akuntansi",
+        room: "R407",
+        lecturer: "Ridwan Moeis"
+      },
+      {
+        id: "rab-1",
+        day: "Rabu",
+        start: "07:00",
+        end: "08:40",
+        course: "Pengantar Transportasi",
+        room: "R407",
+        lecturer: "Cut Keumala"
+      },
+      {
+        id: "rab-2",
+        day: "Rabu",
+        start: "10:20",
+        end: "12:00",
+        course: "Pendidikan Pancasila",
+        room: "R407",
+        lecturer: "Drs. Roswan Kasim"
+      },
+      {
+        id: "kam-1",
+        day: "Kamis",
+        start: "13:00",
+        end: "15:30",
+        course: "Ekonomi Mikro",
+        room: "R408",
+        lecturer: "Dr. Haris"
+      },
+      {
+        id: "kam-2",
+        day: "Kamis",
+        start: "17:10",
+        end: "19:40",
+        course: "Matematika Ekonomi",
+        room: "R407",
+        lecturer: "Dr. Darmawan Apriyadi"
+      },
+      {
+        id: "jum-1",
+        day: "Jumat",
+        start: "09:00",
+        end: "11:00",
+        course: "Pengantar Bisnis dan Inovasi (Sesi 1)",
+        room: "R406",
+        lecturer: "Jana Sandra"
+      },
+      {
+        id: "jum-2",
+        day: "Jumat",
+        start: "13:30",
+        end: "14:30",
+        course: "Pengantar Bisnis dan Inovasi (Sesi 2)",
+        room: "R406",
+        lecturer: "Jana Sandra"
+      },
+      {
+        id: "sab-1",
+        day: "Sabtu",
+        start: "07:00",
+        end: "09:30",
+        course: "Prinsip-Prinsip Manajemen",
+        room: "R407",
+        lecturer: "Dr. Aditya Wardhana"
+      },
+      {
+        id: "sab-2",
+        day: "Sabtu",
+        start: "10:20",
+        end: "12:00",
+        course: "Pengantar Logistik",
+        room: "R407",
+        lecturer: "Apsada Juhri"
+      }
+    ];
 
-    <script>
-        /* Konfigurasi Firebase Resmi Milik Kamu */
-        const firebaseConfig = {
-            apiKey: "AIzaSyDnjVASOzIExdzMSqsxplMXCF3UQIwZkmo",
-            authDomain: "jadwal-mata-kuliah-bebf8.firebaseapp.com",
-            databaseURL: "https://jadwal-mata-kuliah-bebf8-default-rtdb.firebaseio.com",
-            projectId: "jadwal-mata-kuliah-bebf8",
-            storageBucket: "jadwal-mata-kuliah-bebf8.firebasestorage.app",
-            messagingSenderId: "348707000365",
-            appId: "1:348707000365:web:f24578aab5d6326a65e8a4",
-            measurementId: "G-1TZ9F8ZL3X"
-        };
+    const STORAGE_KEY = "mlog_26g_notes_v2";
+    let selectedDay = "ALL";
+    let searchQuery = "";
+    let activeNoteId = null;
 
-        // Inisialisasi Firebase
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
+    function loadNotes() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
 
-        /* Data Awal Default */
-        const DEFAULT_SCHEDULE = [
-            { id: "1", hari: "SELASA", matkul: "Pengantar Bisnis dan Inovasi", jamMulai: "10:20", jamSelesai: "12:00", ruang: "406", dosen: "Jana Sandra, S.E., M.M.", noDosen: "08151619317", sks: 2, warna: "#4F46E5" },
-            { id: "2", hari: "SELASA", matkul: "Pengantar Akuntansi", jamMulai: "13:00", jamSelesai: "15:30", ruang: "407", dosen: "Ridwan Moeis, S.E., M.M.A.", noDosen: "620811972533", sks: 3, warna: "#0EA5E9" },
-            { id: "3", hari: "RABU", matkul: "Pengantar Transportasi", jamMulai: "07:00", jamSelesai: "08:40", ruang: "407", dosen: "Cut Keumala, MMTr", noDosen: "6281286595921", sks: 2, warna: "#10B981" },
-            { id: "4", hari: "RABU", matkul: "Pendidikan Pancasila", jamMulai: "10:20", jamSelesai: "12:00", ruang: "407", dosen: "Drs. Roswan Kasim, M.M.", noDosen: "621219564838", sks: 2, warna: "#F59E0B" },
-            { id: "5", hari: "KAMIS", matkul: "Matematika Ekonomi", jamMulai: "07:00", jamSelesai: "09:30", ruang: "407", dosen: "Dr. Darmawan Apriyadi, S.T., M.T.", noDosen: "082211878217", sks: 3, warna: "#EC4899" },
-            { id: "6", hari: "KAMIS", matkul: "Ekonomi Mikro", jamMulai: "13:00", jamSelesai: "15:30", ruang: "408", dosen: "Dr. Haris, S.E., M.Ak.", noDosen: "085772572687", sks: 3, warna: "#8B5CF6" },
-            { id: "7", hari: "SABTU", matkul: "Prinsip-prinsip Manajemen", jamMulai: "07:00", jamSelesai: "09:30", ruang: "407", dosen: "Dr. Aditya Wardhana, S.Sos., M.M.", noDosen: "08118884152", sks: 3, warna: "#6366F1" },
-            { id: "8", hari: "SABTU", matkul: "Pengantar Logistik", jamMulai: "10:20", jamSelesai: "12:00", ruang: "407", dosen: "Apsada Juhri, S.E., MMTr", noDosen: "+6287877122043", sks: 2, warna: "#14B8A6" }
-        ];
+    function saveNotes(notes) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    }
 
-        let appData = {
-            jadwal: DEFAULT_SCHEDULE,
-            tugas: [],
-            catatan: []
-        };
+    function getTodayName() {
+      return DAY_INDEX_MAP[new Date().getDay()];
+    }
 
-        let currentActiveDay = "SELASA";
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
 
-        /* Sync Realtime Listener */
-        db.ref("appData_26G").on("value", (snapshot) => {
-            const cloudData = snapshot.val();
-            if (cloudData) {
-                appData = cloudData;
-                if(!appData.jadwal) appData.jadwal = DEFAULT_SCHEDULE;
-                if(!appData.tugas) appData.tugas = [];
-                if(!appData.catatan) appData.catatan = [];
-            } else {
-                pushToCloud();
-            }
-            renderAllViews();
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("dayTabs");
+      const today = getTodayName();
+      const tabs = ["ALL", ...DAYS_ORDER];
+
+      tabsContainer.innerHTML = tabs
+        .map((day) => {
+          const label = day === "ALL" ? "Semua Hari" : day;
+          const isActive = selectedDay === day ? "active" : "";
+          const isToday = day === today ? "today-mark" : "";
+          return `<button class="tab ${isActive} ${isToday}" data-day="${day}">${label}</button>`;
+        })
+        .join("");
+
+      tabsContainer.querySelectorAll(".tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedDay = btn.dataset.day;
+          renderTabs();
+          renderSchedule();
         });
+      });
+    }
 
-        function pushToCloud() {
-            db.ref("appData_26G").set(appData);
+    function isCourseOngoing(item) {
+      const now = new Date();
+      if (DAY_INDEX_MAP[now.getDay()] !== item.day) return false;
+      const currentMin = now.getHours() * 60 + now.getMinutes();
+      return currentMin >= timeToMinutes(item.start) && currentMin <= timeToMinutes(item.end);
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById("scheduleContainer");
+      const notes = loadNotes();
+      const today = getTodayName();
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = SCHEDULE_DATA.filter((item) => {
+        const matchDay = selectedDay === "ALL" || item.day === selectedDay;
+        const matchQuery =
+          !q ||
+          item.course.toLowerCase().includes(q) ||
+          item.lecturer.toLowerCase().includes(q) ||
+          item.room.toLowerCase().includes(q) ||
+          item.day.toLowerCase().includes(q);
+        return matchDay && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="background:#fff;border-radius:16px;padding:32px;text-align:center;color:#64748b;border:1px solid #e2e8f0;">
+            Tidak ada jadwal perkuliahan yang cocok dengan filter saat ini.
+          </div>
+        `;
+        return;
+      }
+
+      const grouped = {};
+      DAYS_ORDER.forEach((d) => (grouped[d] = []));
+      filtered.forEach((item) => grouped[item.day].push(item));
+
+      container.innerHTML = DAYS_ORDER.filter((d) => grouped[d].length > 0)
+        .map((day) => {
+          const isToday = day === today;
+          const cardsHtml = grouped[day]
+            .map((item) => {
+              const ongoing = isCourseOngoing(item);
+              const note = notes[item.id] || "";
+              return `
+                <article class="card ${ongoing ? "ongoing" : ""}">
+                  <div>
+                    <div class="card-top">
+                      <span class="time-badge">${item.start} – ${item.end} WIB</span>
+                      <span class="room-badge">${item.room}</span>
+                    </div>
+                    <h3 class="course-name">${item.course}</h3>
+                    <p class="lecturer">Dosen: ${item.lecturer}</p>
+                  </div>
+                  <div class="note-box">
+                    <span class="note-text">${note ? note : "Belum ada catatan tugas / info kelas."}</span>
+                    <button class="note-btn" data-id="${item.id}">${note ? "Edit" : "+ Catatan"}</button>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          return `
+            <section class="day-group">
+              <div class="day-header">
+                <h2 class="day-title">
+                  ${day}
+                  ${isToday ? '<span class="today-pill">Hari Ini</span>' : ""}
+                </h2>
+                <span style="font-size:12px;color:#64748b;font-weight:600;">${grouped[day].length} Mata Kuliah</span>
+              </div>
+              <div class="cards">${cardsHtml}</div>
+            </section>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".note-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openNoteModal(btn.dataset.id));
+      });
+    }
+
+    function updateLiveStatus() {
+      const now = new Date();
+      const today = DAY_INDEX_MAP[now.getDay()];
+      const currentMin = now.getHours() * 60 + now.getMinutes();
+
+      document.getElementById("clockText").textContent = now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }) + " • " + now.toTimeString().slice(0, 5) + " WIB";
+
+      const todayCourses = SCHEDULE_DATA.filter((c) => c.day === today);
+      const liveText = document.getElementById("liveText");
+
+      if (todayCourses.length === 0) {
+        liveText.textContent = `Hari ${today}: Tidak ada jadwal kuliah tatap muka.`;
+        return;
+      }
+
+      const ongoing = todayCourses.find(
+        (c) => currentMin >= timeToMinutes(c.start) && currentMin <= timeToMinutes(c.end)
+      );
+      if (ongoing) {
+        liveText.textContent = `Sedang Berlangsung: ${ongoing.course} (${ongoing.room}, s.d. ${ongoing.end})`;
+        return;
+      }
+
+      const upcoming = todayCourses.find((c) => currentMin < timeToMinutes(c.start));
+      if (upcoming) {
+        const diff = timeToMinutes(upcoming.start) - currentMin;
+        const hrs = Math.floor(diff / 60);
+        const mins = diff % 60;
+        const countdown = hrs > 0 ? `${hrs} jam ${mins} menit lagi` : `${mins} menit lagi`;
+        liveText.textContent = `Berikutnya: ${upcoming.course} pukul ${upcoming.start} (${upcoming.room}) • ${countdown}`;
+        return;
+      }
+
+      liveText.textContent = `Semua mata kuliah hari ${today} sudah selesai.`;
+    }
+
+    function openNoteModal(id) {
+      const item = SCHEDULE_DATA.find((c) => c.id === id);
+      if (!item) return;
+      activeNoteId = id;
+      const notes = loadNotes();
+      document.getElementById("modalTitle").textContent = item.course;
+      document.getElementById("modalSubtitle").textContent = `${item.day}, ${item.start}–${item.end} • Ruang ${item.room} (${item.lecturer})`;
+      document.getElementById("noteTextarea").value = notes[id] || "";
+      document.getElementById("noteModal").classList.add("open");
+    }
+
+    function closeNoteModal() {
+      activeNoteId = null;
+      document.getElementById("noteModal").classList.remove("open");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeNoteModal);
+    document.getElementById("noteModal").addEventListener("click", (e) => {
+      if (e.target.id === "noteModal") closeNoteModal();
+    });
+
+    document.getElementById("saveNoteBtn").addEventListener("click", () => {
+      if (!activeNoteId) return;
+      const notes = loadNotes();
+      const val = document.getElementById("noteTextarea").value.trim();
+      if (val) {
+        notes[activeNoteId] = val;
+      } else {
+        delete notes[activeNoteId];
+      }
+      saveNotes(notes);
+      closeNoteModal();
+      renderSchedule();
+      showToast("Catatan berhasil disimpan!");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderSchedule();
+    });
+
+    document.getElementById("copyWaBtn").addEventListener("click", () => {
+      const targetDay = selectedDay === "ALL" ? getTodayName() : selectedDay;
+      const list = SCHEDULE_DATA.filter((c) => c.day === targetDay);
+      const notes = loadNotes();
+
+      if (list.length === 0) {
+        showToast(`Tidak ada jadwal kuliah pada hari ${targetDay}.`);
+        return;
+      }
+
+      const lines = [
+        `*JADWAL KULIAH KELAS 26G (MLOG)*`,
+        `Hari: *${targetDay}*`,
+        `────────────────────`
+      ];
+
+      list.forEach((c, idx) => {
+        lines.push(`${idx + 1}. *${c.course}*`);
+        lines.push(`   ⏰ ${c.start} - ${c.end} WIB | 🏫 ${c.room}`);
+        lines.push(`   👨‍🏫 ${c.lecturer}`);
+        if (notes[c.id]) {
+          lines.push(`   📝 Catatan: ${notes[c.id]}`);
         }
+      });
 
-        /* FUNGSI PESAN OTOMATIS CHAT WA UNTUK SEMUA DOSEN & MATKUL */
-        function formatWALink(phoneNum, matkulName, dosenName, jamMulai, jamSelesai) {
-            if (!phoneNum) return "#";
-            let clean = phoneNum.replace(/[^0-9]/g, '');
-            if (clean.startsWith("0")) clean = "62" + clean.slice(1);
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        showToast(`Jadwal ${targetDay} disalin untuk WhatsApp!`);
+      });
+    });
 
-            // Tentukan sapaan waktu otomatis (Pagi/Siang/Sore/Malam)
-            const hour = new Date().getHours();
-            let sapaanWaktu = "Selamat pagi";
-            if (hour >= 11 && hour < 15) {
-                sapaanWaktu = "Selamat siang";
-            } else if (hour >= 15 && hour < 18) {
-                sapaanWaktu = "Selamat sore";
-            } else if (hour >= 18 || hour < 4) {
-                sapaanWaktu = "Selamat malam";
-            }
+    document.getElementById("exportNotesBtn").addEventListener("click", () => {
+      const dataStr = JSON.stringify(loadNotes(), null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "catatan-jadwal-26G.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File backup catatan diunduh.");
+    });
 
-            // Tentukan panggilan Bapak/Ibu Dosen
-            const panggilanDosen = "Bapak/Ibu";
+    document.getElementById("importNotesBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
 
-            // Format Jam Perkuliahan (misal: 07.00–09.30 WIB)
-            const jamFormatted = `${jamMulai.replace(':', '.')}–${jamSelesai.replace(':', '.')} WIB`;
-
-            // Template Pesan Dosen Dinamis
-            const namaDosenStr = dosenName ? ` ${dosenName}` : '';
-            const pesanRaw = `${sapaanWaktu}, ${panggilanDosen}${namaDosenStr}. Mohon izin mengingatkan bahwa besok terdapat jadwal perkuliahan ${matkulName} untuk kelas 26 G Manajemen Logistik, pukul ${jamFormatted}.\n\nSaya Ugi Suhalan (NIM 26B505041238) selaku komti kelas G. Terima kasih, ${panggilanDosen}`;
-
-            const textMsg = encodeURIComponent(pesanRaw);
-            return `https://wa.me/${clean}?text=${textMsg}`;
-        }
-
-        /* TAB & MODAL SYSTEM */
-        function switchTab(tabId) {
-            document.querySelectorAll(".nav-item, .mobile-nav-btn, .tab-page").forEach(el => el.classList.remove("active"));
-            const targetPage = document.getElementById(tabId);
-            if (targetPage) targetPage.classList.add("active");
-            document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add("active"));
-        }
-
-        document.querySelectorAll(".nav-item, .mobile-nav-btn").forEach(btn => {
-            btn.addEventListener("click", function() { switchTab(this.getAttribute("data-tab")); });
-        });
-
-        function openModal(modalId) {
-            populateMatkulDropdowns();
-            document.getElementById(modalId).classList.add("active");
-        }
-        function closeModal(modalId) { document.getElementById(modalId).classList.remove("active"); }
-
-        /* RENDER VIEWS */
-        function renderAllViews() {
-            renderDashboard();
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (typeof parsed === "object" && parsed !== null) {
+            saveNotes(parsed);
             renderSchedule();
-            renderTodoList();
-            renderNotes();
-            renderCoursesGrid();
+            showToast("Catatan berhasil dipulihkan!");
+          }
+        } catch {
+          showToast("Format file JSON tidak valid.");
         }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
 
-        function renderDashboard() {
-            document.getElementById("statTotalMatkul").innerText = appData.jadwal.length;
-            const totalSKS = appData.jadwal.reduce((acc, curr) => acc + (parseInt(curr.sks) || 0), 0);
-            document.getElementById("statTotalSKS").innerText = `${totalSKS} SKS`;
-            document.getElementById("statPendingTasks").innerText = appData.tugas.filter(t => !t.done).length;
-
-            const daysIndo = ["MINGGU", "SENIN", "SELASA", "RABU", "KAMIS", "JUMAT", "SABTU"];
-            const todayName = daysIndo[new Date().getDay()];
-            const todayList = appData.jadwal.filter(j => j.hari === todayName);
-
-            const todayContainer = document.getElementById("todayClassesContainer");
-            if (todayList.length === 0) {
-                todayContainer.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:12px;">Tidak ada perkuliahan hari ini (${todayName}).</p>`;
-            } else {
-                todayContainer.innerHTML = todayList.map(item => `
-                    <div style="background-color:var(--bg-body); border-left:4px solid ${item.warna || 'var(--primary)'}; padding:12px; border-radius:var(--radius-sm); margin-bottom:8px;">
-                        <strong style="font-size:14px;">${item.matkul}</strong>
-                        <p style="font-size:12px; color:var(--text-muted);">${item.jamMulai} - ${item.jamSelesai} • Ruang ${item.ruang}</p>
-                    </div>
-                `).join('');
-            }
-
-            const tasksContainer = document.getElementById("dashboardTasksContainer");
-            const pending = appData.tugas.filter(t => !t.done);
-            if (pending.length === 0) {
-                tasksContainer.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:12px;">Semua tugas telah selesai 🎉</p>`;
-            } else {
-                tasksContainer.innerHTML = pending.slice(0, 3).map(t => `
-                    <div style="padding:10px; background-color:var(--bg-body); border-radius:var(--radius-sm); margin-bottom:6px; display:flex; justify-content:space-between;">
-                        <div><strong style="font-size:13px;">${t.nama}</strong><p style="font-size:11px; color:var(--text-muted);">${t.matkul}</p></div>
-                        <span class="priority-badge priority-${t.prioritas}">${t.prioritas}</span>
-                    </div>
-                `).join('');
-            }
-        }
-
-        function renderSchedule() {
-            const container = document.getElementById("scheduleCardsContainer");
-            const dayFiltered = appData.jadwal.filter(item => item.hari === currentActiveDay);
-
-            if (dayFiltered.length === 0) {
-                container.innerHTML = `<p style="text-align:center; padding:20px; color:var(--text-muted);">Tidak ada kelas pada hari ${currentActiveDay}.</p>`;
-                return;
-            }
-
-            container.innerHTML = dayFiltered.map(item => `
-                <div class="course-card" style="border-left-color: ${item.warna || 'var(--primary)'}">
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                        <div>
-                            <h4 style="font-size:16px; font-weight:800;">${item.matkul}</h4>
-                            <p style="font-size:12px; color:var(--primary); font-weight:700;"><i class="fa-solid fa-user-tie"></i> ${item.dosen || '-'}</p>
-                        </div>
-                        <span class="tag">${item.sks || 3} SKS</span>
-                    </div>
-                    <div class="course-details-grid">
-                        <div class="detail-item"><i class="fa-regular fa-clock"></i> <span>${item.jamMulai} - ${item.jamSelesai}</span></div>
-                        <div class="detail-item"><i class="fa-solid fa-location-dot"></i> <span>Ruang ${item.ruang}</span></div>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        ${item.noDosen ? `<a href="${formatWALink(item.noDosen, item.matkul, item.dosen, item.jamMulai, item.jamSelesai)}" target="_blank" class="btn-sm btn-wa"><i class="fa-brands fa-whatsapp"></i> Chat WA</a>` : '<span></span>'}
-                        <button class="btn-sm btn-danger" onclick="deleteJadwal('${item.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        document.querySelectorAll(".day-btn").forEach(btn => {
-            btn.addEventListener("click", function() {
-                document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
-                this.classList.add("active");
-                currentActiveDay = this.getAttribute("data-day");
-                renderSchedule();
-            });
-        });
-
-        /* SAVE ACTIONS */
-        function saveJadwal(e) {
-            e.preventDefault();
-            const newItem = {
-                id: Date.now().toString(),
-                hari: document.getElementById("jadwalHari").value,
-                matkul: document.getElementById("jadwalMatkul").value,
-                jamMulai: document.getElementById("jadwalJamMulai").value,
-                jamSelesai: document.getElementById("jadwalJamSelesai").value,
-                ruang: document.getElementById("jadwalRuang").value,
-                dosen: document.getElementById("jadwalDosen").value,
-                noDosen: document.getElementById("jadwalNoDosen").value,
-                sks: document.getElementById("jadwalSKS").value
-            };
-            appData.jadwal.push(newItem);
-            pushToCloud();
-            closeModal("modalJadwal");
-            document.getElementById("formJadwal").reset();
-        }
-
-        function deleteJadwal(id) {
-            if (confirm("Hapus jadwal ini untuk seluruh pengguna?")) {
-                appData.jadwal = appData.jadwal.filter(j => j.id !== id);
-                pushToCloud();
-            }
-        }
-
-        function saveTugas(e) {
-            e.preventDefault();
-            appData.tugas.push({
-                id: Date.now().toString(),
-                nama: document.getElementById("tugasNama").value,
-                matkul: document.getElementById("tugasMatkulSelect").value,
-                deadline: document.getElementById("tugasDeadline").value,
-                prioritas: document.getElementById("tugasPrioritas").value,
-                done: false
-            });
-            pushToCloud();
-            closeModal("modalTugas");
-            document.getElementById("formTugas").reset();
-        }
-
-        function toggleTask(id) {
-            const task = appData.tugas.find(t => t.id === id);
-            if (task) { task.done = !task.done; pushToCloud(); }
-        }
-
-        function deleteTask(id) {
-            appData.tugas = appData.tugas.filter(t => t.id !== id);
-            pushToCloud();
-        }
-
-        function saveCatatan(e) {
-            e.preventDefault();
-            appData.catatan.push({
-                id: Date.now().toString(),
-                matkul: document.getElementById("catatanMatkulSelect").value,
-                isi: document.getElementById("catatanIsi").value
-            });
-            pushToCloud();
-            closeModal("modalCatatan");
-            document.getElementById("formCatatan").reset();
-        }
-
-        function deleteCatatan(id) {
-            appData.catatan = appData.catatan.filter(c => c.id !== id);
-            pushToCloud();
-        }
-
-        function renderTodoList() {
-            const container = document.getElementById("todoListContainer");
-            if(appData.tugas.length === 0) {
-                container.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center;">Belum ada tugas.</p>`;
-                return;
-            }
-            container.innerHTML = appData.tugas.map(t => `
-                <div class="todo-item ${t.done ? 'completed' : ''}">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')">
-                        <div><strong style="font-size:13px;">${t.nama}</strong><p style="font-size:11px; color:var(--text-muted);">${t.matkul} • ${t.deadline}</p></div>
-                    </div>
-                    <button class="btn-sm btn-danger" onclick="deleteTask('${t.id}')"><i class="fa-solid fa-trash"></i></button>
-                </div>
-            `).join('');
-        }
-
-        function renderNotes() {
-            const container = document.getElementById("notesContainer");
-            if(appData.catatan.length === 0) {
-                container.innerHTML = `<p style="font-size:12px; color:var(--text-muted); text-align:center;">Belum ada catatan.</p>`;
-                return;
-            }
-            container.innerHTML = appData.catatan.map(c => `
-                <div class="note-card">
-                    <div><h5 style="color:var(--primary);">${c.matkul}</h5><p style="font-size:13px; margin-top:6px;">${c.isi}</p></div>
-                    <button class="btn-sm btn-danger" onclick="deleteCatatan('${c.id}')" style="align-self:flex-end;"><i class="fa-solid fa-trash"></i></button>
-                </div>
-            `).join('');
-        }
-
-        function renderCoursesGrid() {
-            const container = document.getElementById("coursesCardGrid");
-            const unique = [...new Set(appData.jadwal.map(j => j.matkul))];
-            container.innerHTML = unique.map(m => `
-                <div style="background:var(--bg-card); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-color);">
-                    <h4 style="font-size:15px; font-weight:800;">${m}</h4>
-                </div>
-            `).join('');
-        }
-
-        function populateMatkulDropdowns() {
-            const unique = [...new Set(appData.jadwal.map(j => j.matkul))];
-            const opts = unique.map(m => `<option value="${m}">${m}</option>`).join('');
-            document.getElementById("tugasMatkulSelect").innerHTML = opts;
-            document.getElementById("catatanMatkulSelect").innerHTML = opts;
-        }
-
-        /* TIMER & CLOCK */
-        setInterval(() => {
-            const d = new Date();
-            document.getElementById("realtimeClock").innerText = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')} WIB`;
-        }, 1000);
-
-        let pomoTime = 25 * 60, pomoTimer = null, isRunning = false;
-        function setPomoMode(m, btn) {
-            document.querySelectorAll(".pomo-mode-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            clearInterval(pomoTimer); isRunning = false;
-            pomoTime = m * 60;
-            document.getElementById("pomoTimer").innerText = `${String(m).padStart(2,'0')}:00`;
-        }
-        function togglePomodoro() {
-            if(isRunning) { clearInterval(pomoTimer); isRunning = false; }
-            else {
-                isRunning = true;
-                pomoTimer = setInterval(() => {
-                    if(pomoTime > 0) {
-                        pomoTime--;
-                        const mins = Math.floor(pomoTime/60), secs = pomoTime%60;
-                        document.getElementById("pomoTimer").innerText = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
-                    } else { clearInterval(pomoTimer); alert("Pomodoro Selesai!"); }
-                }, 1000);
-            }
-        }
-    </script>
+    // Init
+    renderTabs();
+    renderSchedule();
+    updateLiveStatus();
+    setInterval(() => {
+      updateLiveStatus();
+      renderSchedule();
+    }, 30000);
+  </script>
 </body>
 </html>
