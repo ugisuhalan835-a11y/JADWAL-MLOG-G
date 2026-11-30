@@ -3,27 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jadwal Kuliah 26G — S1 Manajemen Logistik ITL Trisakti</title>
+  <title>Portal Jadwal 26G — S1 Manajemen Logistik ITL Trisakti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-soft: #eef3fa;
+      --surface-2: #f8fafc;
       --primary: #0f3d7a;
-      --primary-light: #1d5bbf;
+      --primary-light: #1e5bb8;
       --accent: #f59e0b;
       --accent-soft: #fef3c7;
-      --success: #10b981;
-      --success-soft: #d1fae5;
-      --danger: #ef4444;
+      --wa: #16a34a;
+      --wa-soft: #dcfce7;
+      --zoom: #2563eb;
+      --zoom-soft: #dbeafe;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 10px 25px -5px rgba(15, 61, 122, 0.08), 0 4px 10px -6px rgba(15, 61, 122, 0.05);
+      --shadow: 0 10px 25px -5px rgba(15, 61, 122, 0.08);
       --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+      --wa: #22c55e;
+      --wa-soft: rgba(34, 197, 94, 0.16);
+      --zoom: #60a5fa;
+      --zoom-soft: rgba(96, 165, 250, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -37,36 +60,34 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: 64px;
+      transition: background 0.2s, color 0.2s;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* Header */
+    /* Hero Header */
     .hero {
-      background: linear-gradient(135deg, #0b2c59 0%, #164ea6 100%);
+      background: linear-gradient(135deg, #09254c 0%, #164ea6 100%);
       color: #fff;
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 22px 20px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 70%);
-      top: -60px;
-      right: -40px;
-      pointer-events: none;
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .badge-top {
@@ -74,398 +95,46 @@
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
     }
 
     .hero h1 {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.3px;
-      margin-bottom: 4px;
     }
 
-    .hero p {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.85);
+    .hero-meta {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 4px;
     }
 
-    .live-banner {
-      margin-top: 16px;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 14px;
-      padding: 12px 14px;
+    .hero-actions {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      font-size: 13px;
-    }
-
-    .live-status {
-      display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 600;
     }
 
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-    }
-
-    /* Controls */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .search-input {
-      flex: 1;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 14px;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary-light);
-    }
-
-    .btn {
-      padding: 10px 14px;
-      border-radius: 14px;
-      border: none;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #1e293b;
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
-
-    .day-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .day-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .tab.today-mark::after {
-      content: " • Hari Ini";
-      font-size: 11px;
-      color: #fbbf24;
-    }
-
-    .tab.active.today-mark::after {
-      color: #fde68a;
-    }
-
-    /* Schedule Grid */
-    .day-group {
-      margin-bottom: 22px;
-    }
-
-    .day-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 0 4px;
-    }
-
-    .day-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .today-pill {
-      background: var(--accent-soft);
-      color: #b45309;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      position: relative;
-      transition: transform 0.15s;
-    }
-
-    .card.ongoing {
-      border: 2px solid var(--success);
-      background: linear-gradient(to bottom right, #ffffff, #f0fdf4);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .time-badge {
-      background: var(--surface-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 10px;
-      display: inline-block;
-    }
-
-    .room-badge {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 10px;
-    }
-
-    .course-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 6px;
-    }
-
-    .lecturer {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    .note-box {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      color: #334155;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .note-text {
-      flex: 1;
-      word-break: break-word;
-    }
-
-    .note-btn {
-      background: none;
-      border: none;
-      color: var(--primary-light);
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* Footer tools */
-    .footer-panel {
-      margin-top: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .footer-info {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      width: 100%;
-      max-width: 440px;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .modal p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .modal textarea {
-      width: 100%;
-      min-height: 96px;
-      border: 1px solid var(--border);
+      padding: 8px 12px;
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      resize: vertical;
-      margin-bottom: 12px;
-      outline: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header class="hero">
-      <div class="badge-top">ITL TRISAKTI • S1 MANAJEMEN LOGISTIK</div>
-      <h1>Jadwal Mata Kuliah Kelas 26G</h1>
-      <p>Koordinator Kelas: Ugi Suhalan • Semester Ganjil 2026/2027</p>
-
-      <div class="live-banner">
-        <div class="live-status">
-          <span class="pulse-dot"></span>
-          <span id="liveText">Memuat status jadwal hari ini...</span>
+    .live
+jadwal hari ini...</span>
         </div>
         <div id="clockText" style="font-weight: 700; font-size: 12px; opacity: 0.9;"></div>
       </div>
