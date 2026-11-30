@@ -1,208 +1,251 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jadwal Kuliah & Study Planner 2026 Ganjil - S1 Manajemen Logistik 26G</title>
-    <!-- Font & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLOG G HUB</title>
+<style>
+:root{--navy:#0b1f3a;--navy2:#16407a;--cyan:#06b6d4;--gray:#eef2f6;--line:#d9e1ea;--tx:#0f172a;--mut:#5b6b7f;--red:#dc2626;--grn:#16a34a;--amb:#d97706}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--gray);color:var(--tx);padding-bottom:76px}
+header{background:var(--navy);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:18px;letter-spacing:.3px}
+header small{display:block;color:#7dd3e8;font-size:11px}
+header .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;overflow-x:auto;z-index:5}
+nav button{flex:1 0 auto;min-width:68px;border:0;background:none;padding:12px 8px;font:inherit;font-size:13px;color:var(--mut);border-top:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--navy);font-weight:600;border-top-color:var(--cyan)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2,.card h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.hero{background:var(--navy);color:#fff;border:0}
+.hero h2{color:#fff}
+.big{font-size:26px;font-weight:700;color:var(--cyan);line-height:1.2}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.item{border-top:1px solid var(--line);padding:10px 0}
+.item:first-of-type{border-top:0}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#e0f7fb;color:#075e6e}
+.pill.r{background:#fee2e2;color:#991b1b}.pill.a{background:#fef3c7;color:#92400e}.pill.g{background:#dcfce7;color:#166534}
+button.b,a.b{display:inline-block;border:1px solid var(--navy2);background:var(--navy2);color:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+button.b.o,a.b.o{background:#fff;color:var(--navy2)}
+button.b.c{background:var(--cyan);border-color:var(--cyan);color:#04323a}
+button.b.x{background:#fff;color:var(--red);border-color:#fca5a5}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button.sm,a.sm{padding:4px 9px;font-size:13px}
+input,select,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+textarea{min-height:90px;resize:vertical}
+dialog{border:0;border-radius:12px;padding:16px;width:min(520px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(11,31,58,.55)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.stats b{display:block;font-size:22px;color:var(--navy)}
+.warn{background:#fff8e1;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:13px}
+.empty{color:var(--mut);text-align:center;padding:18px 6px}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:20}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media print{header,nav,.no,#toast{display:none!important}body{background:#fff;padding:0}.card{border:0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>MLOG G HUB</h1><small>One Class, One Connected Ecosystem.</small></div>
+  <span class="sp"></span>
+  <span id="role" class="pill"></span>
+  <button class="b c sm" id="modeBtn" onclick="toggleMode()"></button>
+</header>
+<main id="v"><div class="empty">Memuat…</div></main>
+<nav id="nav"></nav>
+<dialog id="dlg"><form id="frm"></form></dialog>
+<div id="toast"></div>
 
-    <!-- SDK Firebase Realtime Database (Version 9 Compatibility) -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const K='mlog26g.v1';
+/* ISI DUA BARIS INI dari Supabase (Project Settings -> API). Anon key memang publik; keamanan dijaga RLS (lihat README). */
+const SB_URL='';   // contoh: 'https://abcdxyz.supabase.co'
+const SB_KEY='';   // anon / publishable key (JANGAN pakai service_role)
+const CFG=!!(SB_URL&&SB_KEY), ONLINE=CFG&&!!window.supabase;
+const sb=ONLINE?supabase.createClient(SB_URL,SB_KEY):null;
+const KEYS=['lec','sch','tasks','ann','links'];
+const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const uid=()=>Math.random().toString(36).slice(2,9);
 
-    <style>
-        :root {
-            --primary: #4F46E5;
-            --primary-hover: #4338CA;
-            --primary-light: #EEF2FF;
-            --primary-border: #C7D2FE;
-            --bg-body: #F8FAFC;
-            --bg-card: #FFFFFF;
-            --bg-sidebar: #FFFFFF;
-            --text-main: #0F172A;
-            --text-muted: #64748B;
-            --border-color: #E2E8F0;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-            --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
-            --radius-sm: 10px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            --danger: #EF4444;
-            --success: #10B981;
-            --warning: #F59E0B;
-            --info: #3B82F6;
-            --wa-green: #25D366;
-            --wa-hover: #1EBE5D;
-        }
+/* ---------- Data awal (dari SIAKAD semester 1; verifikasi nama & isi nomor WA lewat Mode Komti) ---------- */
+const DEF={
+ lec:[
+  {id:'l1',name:'Irwan Raditya, SE, MMTr',course:'Prinsip-prinsip Manajemen',phone:''},
+  {id:'l2',name:'Jana Sandra, SE, MM',course:'Pengantar Bisnis dan Inovasi',phone:''},
+  {id:'l3',name:'Apsada Juhri, SE, MMTr',course:'Pengantar Logistik',phone:''},
+  {id:'l4',name:'Dr. Darmawan Apriyadi, S.T., M.T.',course:'Matematika Ekonomi',phone:''},
+  {id:'l5',name:'Cut Keumala, MTr',course:'Pengantar Transportasi',phone:''},
+  {id:'l6',name:'Ridwan Moeis, SE, MMA',course:'Pengantar Akuntansi',phone:''},
+  {id:'l7',name:'Dr. Haris, SE, M.Ak.',course:'Ekonomi Mikro',phone:''},
+  {id:'l8',name:'Drs. Roswan Kasim, MM',course:'Pendidikan Pancasila',phone:''}],
+ sch:[
+  {id:'s1',course:'Prinsip-prinsip Manajemen',code:'B10PRA11',sks:3,lec:'l1',day:6,start:'07:00',end:'09:30',room:'407',zoom:'',note:''},
+  {id:'s2',course:'Pengantar Bisnis dan Inovasi',code:'B10PBI11',sks:2,lec:'l2',day:2,start:'10:20',end:'12:00',room:'406',zoom:'',note:''},
+  {id:'s3',course:'Pengantar Logistik',code:'B10PLO11',sks:2,lec:'l3',day:6,start:'10:20',end:'12:00',room:'407',zoom:'',note:''},
+  {id:'s4',course:'Matematika Ekonomi',code:'B10MTE11',sks:3,lec:'l4',day:4,start:'17:10',end:'19:20',room:'407',zoom:'',note:''},
+  {id:'s5',course:'Pengantar Transportasi',code:'B10PTR11',sks:2,lec:'l5',day:3,start:'07:00',end:'08:40',room:'407',zoom:'',note:''},
+  {id:'s6',course:'Pengantar Akuntansi',code:'B10PAK11',sks:3,lec:'l6',day:2,start:'13:00',end:'15:30',room:'407',zoom:'',note:''},
+  {id:'s7',course:'Ekonomi Mikro',code:'B10EMI11',sks:3,lec:'l7',day:2,start:'15:30',end:'18:00',room:'408',zoom:'',note:''},
+  {id:'s8',course:'Pendidikan Pancasila',code:'B10PPA11',sks:2,lec:'l8',day:3,start:'10:20',end:'12:00',room:'407',zoom:'',note:''}],
+ tasks:[],ann:[],links:[]
+};
+let S=JSON.parse(JSON.stringify(DEF)),ROLE=null;
+const A=()=>!ONLINE||!!ROLE; // tanpa Supabase = mode lokal (pratinjau)
+async function loadRole(){
+  ROLE=null;
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return;
+  const {data}=await sb.from('admins').select('role').eq('user_id',session.user.id).maybeSingle();
+  ROLE=data?data.role:null;
+}
+async function loadData(){ // true jika data berubah
+  if(!ONLINE){try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.sch)S=x}catch(e){}return false}
+  const {data,error}=await sb.from('kv').select('key,value');
+  if(error){toast('Gagal memuat data: '+error.message);return false}
+  const n=JSON.parse(JSON.stringify(DEF));
+  data.forEach(r=>{if(KEYS.includes(r.key)&&Array.isArray(r.value))n[r.key]=r.value});
+  const ch=JSON.stringify(n)!==JSON.stringify(S);S=n;return ch;
+}
+async function save(){
+  if(!ONLINE){try{localStorage.setItem(K,JSON.stringify(S));toast('Tersimpan (lokal)')}catch(e){toast('Gagal menyimpan')}return}
+  if(!A()){toast('Anda tidak punya izin mengubah data');return}
+  const {error}=await sb.from('kv').upsert(KEYS.map(key=>({key,value:S[key],updated_at:new Date().toISOString()})));
+  if(error){toast('Gagal menyimpan: '+error.message);await loadData();render()}else toast('Tersimpan');
+}
+function toggleMode(){
+  if(!ONLINE)return;
+  if(ROLE){sb.auth.signOut().then(()=>{ROLE=null;render();toast('Anda sudah keluar')});return}
+  $('frm').innerHTML=`<h3>Login Komti / Admin</h3><label>Email</label><input name="u" type="email" autocomplete="username" autocapitalize="none" required>
+<label>Password</label><input name="p" type="password" autocomplete="current-password" required><div id="lerr" style="color:var(--red);font-size:13px;margin-top:8px"></div>
+<div class="row" style="margin-top:14px"><button class="b" type="submit">Masuk</button><button class="b o" type="button" onclick="$('dlg').close()">Batal</button></div>`;
+  $('frm').onsubmit=async e=>{
+    e.preventDefault();const fd=new FormData($('frm'));
+    const {error}=await sb.auth.signInWithPassword({email:String(fd.get('u')).trim(),password:String(fd.get('p'))});
+    if(error){$('lerr').textContent='Login gagal: '+error.message;return}
+    await loadRole();
+    if(!ROLE){await sb.auth.signOut();$('lerr').textContent='Email/password benar, tetapi akun ini belum didaftarkan sebagai Komti/Admin (lihat langkah 4 di README).';return}
+    $('dlg').close();await loadData();render();toast('Masuk sebagai '+(ROLE==='super_admin'?'Super Admin':'Komti'));
+  };
+  $('dlg').showModal();
+}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
 
-        body.dark-mode {
-            --primary: #6366F1;
-            --primary-hover: #818CF8;
-            --primary-light: rgba(99, 102, 241, 0.15);
-            --primary-border: rgba(99, 102, 241, 0.3);
-            --bg-body: #0F172A;
-            --bg-card: #1E293B;
-            --bg-sidebar: #1E293B;
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --border-color: #334155;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
-        }
+/* ---------- Waktu (Asia/Jakarta = UTC+7, tanpa DST) ---------- */
+const nowJ=()=>Date.now()+7*36e5; // baca dengan getUTC*
+const fmtD=(t,o)=>new Date(t).toLocaleDateString('id-ID',{timeZone:'UTC',...o});
+const fmtDay=t=>fmtD(t,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmtDT=t=>fmtD(t,{day:'numeric',month:'short',year:'numeric'})+', '+new Date(t).toISOString().slice(11,16);
+function nextOcc(s){
+  const n=nowJ(),d=new Date(n),[h,m]=s.start.split(':').map(Number);
+  for(let k=0;k<8;k++){const t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+k,h,m);if(new Date(t).getUTCDay()==s.day&&t>n)return t}
+  return null;
+}
+const dur=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return (d?d+' hari ':'')+(h?h+' jam ':'')+(m%60)+' menit'};
+const dayDiff=t=>Math.floor(t/864e5)-Math.floor(nowJ()/864e5);
+const lecOf=id=>S.lec.find(l=>l.id===id)||{name:'(belum diisi)',phone:''};
 
-        * {
-            margin: 0; padding: 0; box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+/* ---------- Form generik ---------- */
+const SP={
+ sch:{t:'Jadwal',f:()=>[['course','Mata kuliah'],['code','Kode MK'],['sks','SKS','number'],['lec','Dosen','select',S.lec.map(l=>[l.id,l.name])],['day','Hari','select',DAYS.map((d,i)=>[i,d])],['start','Jam mulai','time'],['end','Jam selesai','time'],['room','Ruang'],['zoom','Link Zoom','url'],['note','Jadwal pengganti / perubahan','textarea']]},
+ lec:{t:'Dosen',f:()=>[['name','Nama dosen'],['course','Mata kuliah'],['phone','Nomor WhatsApp (contoh 0812xxxx atau 62812xxxx)','tel']]},
+ tasks:{t:'Tugas',f:()=>[['title','Judul tugas'],['course','Mata kuliah'],['due','Deadline','datetime-local'],['desc','Deskripsi','textarea'],['link','Link pengumpulan / lampiran (Drive)','url'],['pri','Prioritas','select',[['tinggi','Tinggi'],['sedang','Sedang'],['rendah','Rendah']]],['st','Status','select',[['belum','Belum dikerjakan'],['proses','Dikerjakan'],['selesai','Selesai']]]]},
+ ann:{t:'Pengumuman',f:()=>[['title','Judul'],['cat','Kategori','select',['Pengumuman','Perubahan jadwal','Tugas','Kegiatan','Dosen','Penting'].map(x=>[x,x])],['body','Isi','textarea'],['imp','Tandai penting','checkbox']]},
+ links:{t:'Link',f:()=>[['label','Nama link (LMS, SIAKAD, Drive, Classroom, Zoom...)'],['url','URL','url']]}
+};
+function edit(kind,id){
+  const sp=SP[kind],v=id?S[kind].find(x=>x.id===id):(kind==='tasks'?{pri:'sedang',st:'belum'}:{});
+  const fs=sp.f();
+  $('frm').innerHTML='<h3>'+(id?'Ubah ':'Tambah ')+sp.t+'</h3>'+fs.map(([k,l,ty='text',o])=>{
+    const val=v[k]??'';
+    if(ty==='select')return `<label>${l}</label><select name="${k}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(val)?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
+    if(ty==='textarea')return `<label>${l}</label><textarea name="${k}">${esc(val)}</textarea>`;
+    if(ty==='checkbox')return `<label><input type="checkbox" name="${k}" style="width:auto" ${val?'checked':''}> ${l}</label>`;
+    return `<label>${l}</label><input name="${k}" type="${ty}" value="${esc(val)}">`;
+  }).join('')+'<div class="row" style="margin-top:14px"><button class="b" type="submit">Simpan</button><button class="b o" type="button" onclick="$(\'dlg\').close()">Batal</button></div>';
+  $('frm').onsubmit=e=>{
+    e.preventDefault();const fd=new FormData($('frm')),o={};
+    fs.forEach(([k,,ty])=>{o[k]=ty==='checkbox'?fd.has(k):(fd.get(k)||'').trim();if(ty==='number'||k==='day')o[k]=Number(o[k])||0});
+    if(!o[fs[0][0]]&&fs[0][0]!=='lec'){toast('Kolom pertama wajib diisi');return}
+    if(kind==='links'&&o.url&&!/^https?:\/\//i.test(o.url)){toast('URL harus diawali http:// atau https://');return}
+    if(id)Object.assign(v,o);else{o.id=uid();if(kind==='ann')o.date=nowJ();S[kind].push(o)}
+    save();$('dlg').close();render();
+  };
+  $('dlg').showModal();
+}
+function del(kind,id){if(!A())return;if(confirm('Hapus data ini?')){S[kind]=S[kind].filter(x=>x.id!==id);save();render()}}
+const adm=(html)=>A()?html:'';
+const addBtn=(k,l)=>adm(`<button class="b c no" onclick="edit('${k}')">+ ${l}</button>`);
+const ctl=(k,id)=>adm(`<span class="no"><button class="b o sm" onclick="edit('${k}','${id}')">Ubah</button> <button class="b x sm" onclick="del('${k}','${id}')">Hapus</button></span>`);
 
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            display: flex;
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background-color 0.3s, color 0.3s;
-        }
+/* ---------- Tampilan ---------- */
+let tab='home';
+const TABS=[['home','Beranda'],['sched','Jadwal'],['lec','Dosen'],['rem','Pengingat'],['tasks','Tugas'],['ann','Info'],['links','Link']];
+function go(t){tab=t;render();scrollTo(0,0)}
+function render(){
+  $('nav').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+  $('role').textContent=!ONLINE?'Mode lokal':ROLE==='super_admin'?'Super Admin':ROLE?'Komti':'Mahasiswa';
+  $('modeBtn').style.display=ONLINE?'':'none';
+  $('modeBtn').textContent=ROLE?'Keluar':'Login Komti';
+  $('v').innerHTML=(ONLINE?'':`<div class="warn" style="margin-bottom:12px">${CFG?'Library Supabase gagal dimuat (cek koneksi). Data tampil dalam mode lokal.':'Belum terhubung ke Supabase: data hanya tersimpan di perangkat ini dan tidak terlihat mahasiswa lain. Ikuti README.md untuk menghubungkan.'}</div>`)+V[tab]();
+  if(tab==='lec')fillMsg();
+}
+const schItem=(s,full)=>{const l=lecOf(s.lec);return `<div class="item"><div class="row"><b>${esc(s.course)}</b><span class="pill">${s.sks} SKS</span><span class="sp"></span>${full?ctl('sch',s.id):''}</div>
+<div class="mut">${s.start}–${s.end} WIB · Ruang ${esc(s.room)} · ${esc(l.name)}</div>
+${s.zoom?`<a href="${url(s.zoom)}" target="_blank" rel="noopener">Buka Zoom</a>`:''}
+${s.note?`<div class="warn" style="margin-top:6px"><b>Perubahan:</b> ${esc(s.note)}</div>`:''}</div>`};
 
-        .sidebar {
-            width: 260px;
-            background-color: var(--bg-sidebar);
-            border-right: 1px solid var(--border-color);
-            display: flex; flex-direction: column;
-            padding: 24px 16px; position: fixed;
-            top: 0; bottom: 0; left: 0; z-index: 100;
-            transition: var(--transition);
-        }
-
-        .brand {
-            display: flex; align-items: center; gap: 12px;
-            padding: 0 12px 24px 12px; border-bottom: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
-
-        .brand-icon {
-            width: 42px; height: 42px;
-            background: linear-gradient(135deg, var(--primary), #818CF8);
-            border-radius: var(--radius-sm); display: flex;
-            align-items: center; justify-content: center;
-            color: white; font-size: 20px;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
-        }
-
-        .brand-text h1 {
-            font-size: 16px; font-weight: 800; line-height: 1.2;
-            background: linear-gradient(135deg, var(--primary), #818CF8);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-
-        .brand-text p { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-
-        .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-
-        .nav-item button {
-            width: 100%; display: flex; align-items: center; gap: 12px;
-            padding: 12px 16px; border: none; background: transparent;
-            color: var(--text-muted); font-size: 14px; font-weight: 600;
-            border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); text-align: left;
-        }
-
-        .nav-item button:hover { background-color: var(--primary-light); color: var(--primary); }
-        .nav-item.active button { background-color: var(--primary); color: white; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
-        .nav-item button i { font-size: 18px; width: 22px; text-align: center; }
-
-        .theme-toggle-container { padding-top: 16px; border-top: 1px solid var(--border-color); }
-        .theme-btn {
-            width: 100%; display: flex; align-items: center; justify-content: space-between;
-            padding: 10px 16px; background-color: var(--primary-light);
-            border: 1px solid var(--primary-border); border-radius: var(--radius-sm);
-            color: var(--text-main); font-weight: 600; font-size: 13px; cursor: pointer; transition: var(--transition);
-        }
-
-        .mobile-bottom-nav {
-            display: none; position: fixed; bottom: 0; left: 0; right: 0;
-            height: 65px; background-color: var(--bg-card); border-top: 1px solid var(--border-color);
-            z-index: 1000; justify-content: space-around; align-items: center; padding: 0 8px;
-            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .mobile-nav-btn {
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            border: none; background: transparent; color: var(--text-muted);
-            font-size: 11px; font-weight: 600; cursor: pointer; width: 20%; padding: 6px 0; transition: var(--transition);
-        }
-        .mobile-nav-btn i { font-size: 18px; }
-        .mobile-nav-btn.active { color: var(--primary); }
-
-        .main-wrapper {
-            margin-left: 260px; flex: 1; display: flex; flex-direction: column;
-            min-height: 100vh; width: calc(100% - 260px); padding-bottom: 40px;
-        }
-
-        .top-header {
-            position: sticky; top: 0; z-index: 90;
-            background-color: rgba(248, 250, 252, 0.85);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color); padding: 16px 32px;
-            display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        }
-        body.dark-mode .top-header { background-color: rgba(15, 23, 42, 0.85); }
-
-        .header-title h2 { font-size: 20px; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; }
-        .header-title p { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-
-        .search-bar-container { position: relative; width: 320px; }
-        .search-bar-container i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
-        .search-input {
-            width: 100%; padding: 10px 14px 10px 38px; border-radius: 20px;
-            border: 1px solid var(--border-color); background-color: var(--bg-card);
-            color: var(--text-main); font-size: 13px; outline: none; transition: var(--transition);
-        }
-        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
-
-        .clock-badge {
-            display: flex; align-items: center; gap: 8px;
-            background-color: var(--primary-light); color: var(--primary);
-            padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; border: 1px solid var(--primary-border);
-        }
-
-        .content-area { padding: 28px 32px; max-width: 1300px; margin: 0 auto; width: 100%; }
-        .tab-page { display: none; animation: fadeIn 0.3s ease-in-out forwards; }
-        .tab-page.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-        .welcome-hero {
-            background: linear-gradient(135deg, var(--primary), #6366F1, #818CF8);
-            border-radius: var(--radius-lg); padding: 28px; color: white; margin-bottom: 28px;
-            box-shadow: 0 12px 28px -6px rgba(79, 70, 229, 0.35); position: relative; overflow: hidden;
-        }
-        .welcome-hero h3 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
-        .welcome-hero p { font-size: 14px; opacity: 0.9; margin-bottom: 20px; max-width: 500px; }
-
-        .quick-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-action {
-            display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
-            background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 30px; color: white;
-            font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition);
-        }
-        .btn-action:hover { background: white; color: var(--primary); transform: translateY(-2px); }
-
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 28px; }
-        .stat-card {
-            background-color: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: var(--radius-md); padding: 20px; display: flex; align-items: center; gap: 16px;
-            box-shadow: var(--shadow-sm); transition: var(--transition);
-        }
-        .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-        .stat-icon { width: 48px; height: 48px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+const V={
+home(){
+  const n=nowJ(),d=new Date(n),today=d.getUTCDay();
+  const nx=S.sch.map(s=>({s,t:nextOcc(s)})).filter(x=>x.t).sort((a,b)=>a.t-b.t)[0];
+  const td=S.sch.filter(s=>s.day===today).sort((a,b)=>a.start.localeCompare(b.start));
+  const hm=d.toISOString().slice(11,16);
+  const tk=S.tasks.filter(t=>t.st!=='selesai'&&t.due).sort((a,b)=>Date.parse(a.due+':00Z')-Date.parse(b.due+':00Z')).slice(0,3);
+  const an=S.ann.filter(a=>!a.arch).sort((a,b)=>b.date-a.date)[0];
+  return `<div class="card hero"><h2>Kelas berikutnya</h2>${nx?`<div class="big">${esc(nx.s.course)}</div><div>${fmtDay(nx.t)}, ${nx.s.start} WIB · Ruang ${esc(nx.s.room)}</div><div class="mut" style="color:#a5d8e6">Mulai dalam ${dur(nx.t-n)}</div>`:'<div>Belum ada jadwal.</div>'}</div>
+<div class="stats"><div><b>${S.sch.length}</b>Mata kuliah</div><div><b>${S.sch.reduce((a,s)=>a+s.sks,0)}</b>Total SKS</div><div><b>${S.tasks.filter(t=>t.st!=='selesai').length}</b>Tugas aktif</div><div><b>${S.ann.filter(a=>!a.arch).length}</b>Pengumuman</div></div>
+<div class="card"><h3>Jadwal hari ini (${DAYS[today]})</h3>${td.length?td.map(s=>schItem(s)+(s.end<hm?'<span class="pill g">Selesai</span>':'')).join(''):'<div class="empty">Tidak ada kuliah hari ini.</div>'}</div>
+<div class="card"><h3>Tugas mendekati deadline</h3>${tk.length?tk.map(t=>`<div class="item"><b>${esc(t.title)}</b> <span class="mut">${esc(t.course)}</span><div class="mut">Deadline ${fmtDT(Date.parse(t.due+':00Z'))} WIB</div></div>`).join(''):'<div class="empty">Tidak ada tugas aktif.</div>'}</div>
+<div class="card"><h3>Pengumuman terbaru</h3>${an?`<b>${esc(an.title)}</b> <span class="pill ${an.imp?'r':''}">${esc(an.cat)}</span><div>${esc(an.body)}</div>`:'<div class="empty">Belum ada pengumuman.</div>'}</div>
+<div class="mut">Institut Transportasi dan Logistik Trisakti · S1 Manajemen Logistik · Kelas 26 G · Semester 1 · TA 2026/2027.<br>Platform ini bukan sistem informasi akademik resmi kampus.</div>`;
+},
+sched(){
+  const order=[1,2,3,4,5,6,0];
+  return `<div class="row no" style="margin-bottom:10px"><h2 style="margin:0;color:var(--navy)">Jadwal mingguan</h2><span class="sp"></span>${addBtn('sch','Jadwal')}<button class="b o" onclick="print()">Export PDF</button></div>`+
+  order.map(d=>{const l=S.sch.filter(s=>s.day===d).sort((a,b)=>a.start.localeCompare(b.start));return l.length?`<div class="card"><h3>${DAYS[d]}</h3>${l.map(s=>schItem(s,1)).join('')}</div>`:''}).join('')+
+  `<div class="mut no">Export PDF: pilih “Simpan sebagai PDF” pada dialog cetak.</div>`;
+},
+lec(){
+  return `<div class="card"><h3>Kirim pesan ke dosen</h3>
+<label>Dosen</label><select id="mL" onchange="fillMsg(1)">${S.lec.map(l=>`<option value="${l.id}" ${l.id===C.l?'selected':''}>${esc(l.name)} — ${esc(l.course)}</option>`).join('')}</select>
+<label>Kategori pesan</label><select id="mC" onchange="fillMsg(1)">${CATS.map((c,i)=>`<option value="${i}" ${i==C.c?'selected':''}>${i+1}. ${c[0]}</option>`).join('')}</select>
+<label>Pratinjau (bisa diedit)</label><textarea id="mT" style="min-height:230px" oninput="C.t=this.value"></textarea>
+<div class="warn" style="margin:8px 0">Lengkapi teks dalam tanda [ ] bila ada. WhatsApp hanya terbuka dengan pesan terisi; Anda sendiri yang menekan kirim.</div>
+<div class="row"><button class="b o" onclick="copyMsg()">Salin pesan</button><button class="b c" id="mW" onclick="openWA()">Buka WhatsApp</button></div></div>
+<div class="row no" style="margin:6px 0"><h3 style="margin:0;color:var(--navy)">Direktori dosen</h3><span class="sp"></span>${addBtn('lec','Dosen')}</div>`+
+  S.lec.map(l=>{const ss=S.sch.filter(s=>s.lec===l.id);return `<div class="card"><div class="row"><b>${esc(l.name)}</b><span class="sp"></span>${ctl('lec',l.id)}</div><div class="mut">${esc(l.course)}</div>
+<div class="mut">Mengajar: ${ss.map(s=>`${DAYS[s.day]} ${s.start}–${s.end}, R.${esc(s.room)}`).join('; ')||'-'}</div>
+<div class="mut">WhatsApp: ${l.phone?esc(l.phone):'<i>belum diisi (isi lewat Mode Komti)</i>'}</div>
+<button class="b o sm no" style="margin-top:6px" onclick="pick('${l.id}',0)">Buat pesan</button></div>`}).join('');
+},
+rem(){
+  const n=nowJ();
+  const L=S.sch.map(s=>({s,t:nextOcc(s)})).filter(x=>x.t&&dayDiff(x.t)<=2).sort((a,b)=>a.t-b.t);
+  return `<div class="card"><h3>Pengingat untuk Komti</h3><div class="mut">Pengingat tampil saat aplikasi dibuka. Tidak ada pesan otomatis ke dosen dan tidak ada notifikasi latar belakang. Zona waktu: Asia/Jakarta.</div></div>`+
+  (L.length?L.map(({s,t})=>{const dd=dayDiff(t),h=(t-n)/36e5,l=lecOf(s.lec);
+   const lb=h<=3?'Beberapa jam lagi':dd===0?'Hari ini':dd===1?'H-1':'H-2';
+   return `<div class="card"><div class="row"><b>${esc(s.course)}</b><span class="pill ${dd<=1?'r':'a'}">${lb}</span></div>
+<div>${fmtDay(t)}, ${s.start}–${s.end} WIB</div><div class="mut">${esc(l.name)} · Ruang ${esc(s.room)} · mulai dalam ${dur(t-n)}</div>
+<button class="b c sm" style="margin-top:8px" onclick="pick('${l.id}'-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; }
         .stat-info h4 { font-size: 22px; font-weight: 800; line-height: 1.1; }
         .stat-info p { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
 
